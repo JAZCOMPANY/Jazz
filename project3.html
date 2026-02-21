@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تقرير مشروع الأمن السيبراني - جامعة جازان</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Tajawal', sans-serif; }
+    
+    .gradient-header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0d2137 50%, #1a4d2e 100%);
+    }
+    
+    .card-shadow {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    
+    .section-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    
+    .team-card {
+      transition: all 0.3s ease;
+    }
+    
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      right: -26px;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      background: #1e3a5f;
+      border-radius: 50%;
+      border: 3px solid #e8f4ea;
+    }
+    
+    .scenario-card {
+      border-right: 4px solid;
+      transition: all 0.3s ease;
+    }
+    
+    .scenario-card:hover {
+      transform: scale(1.02);
+    }
+    
+    @media print {
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; }
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .btn-download {
+      background: linear-gradient(135deg, #1e3a5f 0%, #1a4d2e 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-download:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(30, 58, 95, 0.4);
+    }
+
+    /* تنسيق زر العودة الفخم الجديد */
+    .back-home-container {
+        padding: 40px 20px;
+        background: #fdfdfd;
+        text-align: center;
+        border-top: 1px solid #eee;
+    }
+
+    .back-home-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 32px;
+        background: linear-gradient(135deg, #1e3a5f 0%, #0d2137 100%);
+        color: white !important;
+        text-decoration: none !important;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 18px;
+        box-shadow: 0 10px 20px rgba(30, 58, 95, 0.2);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 2px solid transparent;
+    }
+
+    .back-home-btn:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 30px rgba(30, 58, 95, 0.3);
+        background: linear-gradient(135deg, #2a5282 0%, #1e3a5f 100%);
+        border-color: #emerald-400;
+    }
+
+    .back-home-btn svg {
+        transition: transform 0.3s ease;
+    }
+
+    .back-home-btn:hover svg {
+        transform: translateX(5px);
+    }
+  </style>
+</head>
+<body class="h-full bg-gray-50">
+  <div id="app-container" class="h-full overflow-auto">
+    
+    <div class="no-print fixed bottom-6 left-6 z-50">
+      <button onclick="downloadPDF()" class="btn-download text-white px-6 py-3 rounded-full font-bold flex items-center gap-3 shadow-xl">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        تحميل PDF
+      </button>
+    </div>
+
+    <div id="report-content">
+      
+      <header class="gradient-header text-white py-16 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+          
+          <div class="mb-8 animate-fade-in">
+            <div class="inline-flex items-center justify-center w-24 h-24 bg-white/10 backdrop-blur rounded-2xl mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-medium text-emerald-200">جامعة جازان</h3>
+            <p class="text-gray-300">كلية الهندسة وعلوم الحاسب</p>
+          </div>
+          
+          <div class="animate-fade-in" style="animation-delay: 0.2s;">
+            <h1 id="main-title" class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+              اختبار الثغرات البشرية عبر هجمات التصيد الاحتيالي
+            </h1>
+            <h2 class="text-2xl text-emerald-300 font-semibold mb-6">GoPhishing Attack Simulation</h2>
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur px-6 py-3 rounded-full">
+              <span class="text-emerald-300">🏢</span>
+              <span id="company-display" class="font-bold text-xl">شركة Jaz</span>
+            </div>
+          </div>
+          
+          <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 animate-fade-in" style="animation-delay: 0.4s;">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+              <p class="text-emerald-300 text-sm">نوع المشروع</p>
+              <p class="font-bold">أمن سيبراني</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+              <p class="text-emerald-300 text-sm">التخصص</p>
+              <p class="font-bold">هندسة الحاسب الالي والشبكات</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+              <p class="text-emerald-300 text-sm">العام الدراسي</p>
+              <p class="font-bold">2026</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+              <p class="text-emerald-300 text-sm">فريق العمل</p>
+              <p class="font-bold">4 طلاب</p>
+            </div>
+          </div>
+          
+        </div>
+      </header>
+
+      <section class="py-12 px-6 bg-white">
+        <div class="max-w-5xl mx-auto">
+          
+          <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-gray-800 mb-3">👥 فريق العمل والإشراف</h2>
+            <p class="text-gray-500">الطاقم المسؤول عن تنفيذ وإنجاز المشروع</p>
+          </div>
+          
+          <div class="bg-gradient-to-r from-emerald-50 to-blue-50 rounded-2xl p-6 mb-8 card-shadow">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+              <div class="w-24 h-24 bg-gradient-to-br from-emerald-600 to-blue-700 rounded-2xl flex items-center justify-center text-white text-4xl shadow-lg">
+                👨‍🏫
+              </div>
+              <div class="text-center md:text-right flex-1">
+                <span class="inline-block bg-emerald-600 text-white text-sm px-4 py-1 rounded-full mb-2">المشرف على المشروع</span>
+                <h3 class="text-2xl font-bold text-gray-800">د. محمد جعبور</h3>
+                <p class="text-gray-600">كلية الهندسة وعلوم الحاسب - جامعة جازان</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div class="team-card bg-white rounded-2xl p-6 text-center card-shadow border border-gray-100">
+              <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center text-white text-3xl">
+                👨‍💻
+              </div>
+              <h4 class="font-bold text-gray-800 text-lg">عبدالله كريري</h4>
+              <p class="text-gray-500 text-sm">عضو فريق التطوير</p>
+              <div class="mt-3 inline-block bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">
+                طالب
+              </div>
+            </div>
+            
+            <div class="team-card bg-white rounded-2xl p-6 text-center card-shadow border border-gray-100">
+              <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center text-white text-3xl">
+                👨‍💻
+              </div>
+              <h4 class="font-bold text-gray-800 text-lg">علي دغريري</h4>
+              <p class="text-gray-500 text-sm">عضو فريق التطوير</p>
+              <div class="mt-3 inline-block bg-emerald-100 text-emerald-700 text-xs px-3 py-1 rounded-full">
+                طالب
+              </div>
+            </div>
+            
+            <div class="team-card bg-white rounded-2xl p-6 text-center card-shadow border border-gray-100">
+              <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center text-white text-3xl">
+                👨‍💻
+              </div>
+              <h4 class="font-bold text-gray-800 text-lg">مهند سهلي</h4>
+              <p class="text-gray-500 text-sm">عضو فريق التطوير</p>
+              <div class="mt-3 inline-block bg-purple-100 text-purple-700 text-xs px-3 py-1 rounded-full">
+                طالب
+              </div>
+            </div>
+            
+            <div class="team-card bg-white rounded-2xl p-6 text-center card-shadow border border-gray-100">
+              <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-orange-500 to-orange-700 rounded-xl flex items-center justify-center text-white text-3xl">
+                👨‍💻
+              </div>
+              <h4 class="font-bold text-gray-800 text-lg">باسل الفيفي</h4>
+              <p class="text-gray-500 text-sm">عضو فريق التطوير</p>
+              <div class="mt-3 inline-block bg-orange-100 text-orange-700 text-xs px-3 py-1 rounded-full">
+                طالب
+              </div>
+            </div>
+            
+          </div>
+          
+        </div>
+      </section>
+
+      <section class="py-12 px-6 bg-gray-50">
+        <div class="max-w-5xl mx-auto">
+          
+          <div class="bg-white rounded-2xl p-8 card-shadow">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="section-icon bg-red-100 text-red-600">⚠️</div>
+              <h2 class="text-3xl font-bold text-gray-800">الملخص التنفيذي</h2>
+            </div>
+            
+            <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+              <p class="text-xl mb-6 font-medium text-gray-800">
+                يهدف هذا المشروع إلى اختبار <span class="text-red-600 font-bold">الثغرة البشرية</span> في شركة Jaz عبر تنفيذ هجوم تصيد احتيالي (GoPhishing).
+              </p>
+              
+              <div class="bg-red-50 border-r-4 border-red-500 p-6 rounded-lg mb-6">
+                <h4 class="font-bold text-red-800 mb-2">🎯 الهدف الرئيسي</h4>
+                <p class="text-red-700">
+                  إثبات أن <strong>ضغطة زر واحدة</strong> من موظف غير حذر يمكن أن تفتح أبواب المخاطر للشركة بأكملها، وليس مجرد استعراض كيفية سرقة البيانات.
+                </p>
+              </div>
+              
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-blue-50 p-6 rounded-xl">
+                  <h4 class="font-bold text-blue-800 mb-3">📋 ما قمنا به</h4>
+                  <ul class="space-y-2 text-blue-700">
+                    <li>✅ محاكاة هجمات تصيد احتيالي</li>
+                    <li>✅ حملة توعوية شاملة</li>
+                    <li>✅ جلسات تدريبية للموظفين</li>
+                    <li>✅ دليل استجابة للحوادث</li>
+                  </ul>
+                </div>
+                <div class="bg-emerald-50 p-6 rounded-xl">
+                  <h4 class="font-bold text-emerald-800 mb-3">🎯 النتائج المتوقعة</h4>
+                  <ul class="space-y-2 text-emerald-700">
+                    <li>✅ رفع مستوى الوعي الأمني</li>
+                    <li>✅ تقليل مخاطر الاختراق</li>
+                    <li>✅ تحسين الاستجابة للحوادث</li>
+                    <li>✅ حماية بيانات الشركة</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <section class="py-12 px-6 bg-white page-break">
+        <div class="max-w-5xl mx-auto">
+          
+          <div class="text-center mb-10">
+            <div class="section-icon bg-emerald-100 text-emerald-600 mx-auto mb-4">📢</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-3">الحملة التوعوية للموظفين</h2>
+            <p class="text-gray-500">برنامج شامل لرفع مستوى الوعي الأمني</p>
+          </div>
+          
+          <div class="grid md:grid-cols-3 gap-6 mb-10">
+            
+            <div class="bg-gradient-to-br from-blue-500 to-blue-700 text-white rounded-2xl p-6 card-shadow">
+              <div class="text-4xl mb-4">🎓</div>
+              <h3 class="text-xl font-bold mb-3">التعريف بالتصيد</h3>
+              <p class="text-blue-100">
+                تعريف الموظفين بمفهوم التصيد الإلكتروني وأنواعه المختلفة وكيفية التعرف عليه.
+              </p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-emerald-500 to-emerald-700 text-white rounded-2xl p-6 card-shadow">
+              <div class="text-4xl mb-4">🛡️</div>
+              <h3 class="text-xl font-bold mb-3">طرق الحماية</h3>
+              <p class="text-emerald-100">
+                تدريب الموظفين على أفضل الممارسات للحماية من هجمات التصيد والاحتيال.
+              </p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-purple-500 to-purple-700 text-white rounded-2xl p-6 card-shadow">
+              <div class="text-4xl mb-4">🧪</div>
+              <h3 class="text-xl font-bold mb-3">اختبار المعرفة</h3>
+              <p class="text-purple-100">
+                إجراء اختبارات دورية لقياس مدى استيعاب الموظفين للمحتوى التوعوي.
+              </p>
+            </div>
+            
+          </div>
+          
+          <div class="bg-gray-50 rounded-2xl p-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">📋 عناصر الحملة التوعوية</h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 bg-white p-4 rounded-xl">
+                <span class="bg-blue-100 text-blue-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold">1</span>
+                <div>
+                  <h4 class="font-bold text-gray-800">محاكاة هجمات التصيد</h4>
+                  <p class="text-gray-600">تنفيذ هجمات تصيد وهمية لقياس مستوى استجابة الموظفين</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start gap-4 bg-white p-4 rounded-xl">
+                <span class="bg-emerald-100 text-emerald-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold">2</span>
+                <div>
+                  <h4 class="font-bold text-gray-800">جلسات تدريبية تفاعلية</h4>
+                  <p class="text-gray-600">ورش عمل عملية لتعليم الموظفين كيفية التعامل مع محاولات التصيد</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start gap-4 bg-white p-4 rounded-xl">
+                <span class="bg-purple-100 text-purple-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold">3</span>
+                <div>
+                  <h4 class="font-bold text-gray-800">مواد توعوية مرئية</h4>
+                  <p class="text-gray-600">إنفوجرافيك وفيديوهات توضيحية لتعزيز الفهم</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start gap-4 bg-white p-4 rounded-xl">
+                <span class="bg-orange-100 text-orange-600 w-10 h-10 rounded-lg flex items-center justify-center font-bold">4</span>
+                <div>
+                  <h4 class="font-bold text-gray-800">تقارير الأداء</h4>
+                  <p class="text-gray-600">متابعة تقدم الموظفين وتحديد نقاط الضعف</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <section class="py-12 px-6 bg-gray-50">
+        <div class="max-w-5xl mx-auto">
+          
+          <div class="text-center mb-10">
+            <div class="section-icon bg-red-100 text-red-600 mx-auto mb-4">🚨</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-3">دليل الاستجابة للحوادث</h2>
+            <p class="text-gray-500">خطوات منهجية للتعامل مع حوادث التصيد الاحتيالي</p>
+          </div>
+          
+          <div class="relative">
+            <div class="absolute right-6 top-0 bottom-0 w-1 bg-gray-200 hidden md:block"></div>
+            
+            <div class="space-y-8 pr-10">
+              
+              <div class="timeline-item relative bg-white rounded-2xl p-6 card-shadow">
+                <div class="flex items-center gap-4 mb-4">
+                  <span class="bg-red-500 text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold">1</span>
+                  <h3 class="text-xl font-bold text-gray-800">🔍 الاكتشاف والتحديد</h3>
+                </div>
+                <p class="text-gray-600">التعرف على علامات الهجوم وتحديد نوعه ومصدره ونطاق تأثيره على الأنظمة والبيانات.</p>
+              </div>
+              
+              <div class="timeline-item relative bg-white rounded-2xl p-6 card-shadow">
+                <div class="flex items-center gap-4 mb-4">
+                  <span class="bg-orange-500 text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold">2</span>
+                  <h3 class="text-xl font-bold text-gray-800">🔒 الاحتواء</h3>
+                </div>
+                <p class="text-gray-600">عزل الأنظمة المتأثرة ومنع انتشار الهجوم إلى أجزاء أخرى من الشبكة.</p>
+              </div>
+              
+              <div class="timeline-item relative bg-white rounded-2xl p-6 card-shadow">
+                <div class="flex items-center gap-4 mb-4">
+                  <span class="bg-purple-500 text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold">3</span>
+                  <h3 class="text-xl font-bold text-gray-800">🗑️ الاستئصال</h3>
+                </div>
+                <p class="text-gray-600">إزالة البرمجيات الضارة وإغلاق نقاط الضعف التي استغلها المهاجم.</p>
+              </div>
+              
+              <div class="timeline-item relative bg-white rounded-2xl p-6 card-shadow">
+                <div class="flex items-center gap-4 mb-4">
+                  <span class="bg-blue-500 text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold">4</span>
+                  <h3 class="text-xl font-bold text-gray-800">📊 التحليل والتوثيق</h3>
+                </div>
+                <p class="text-gray-600">تحليل الحادثة بالتفصيل وتوثيق الدروس المستفادة لتحسين الاستجابة المستقبلية.</p>
+              </div>
+              
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <section class="py-12 px-6 bg-white page-break">
+        <div class="max-w-5xl mx-auto">
+          
+          <div class="text-center mb-10">
+            <div class="section-icon bg-blue-100 text-blue-600 mx-auto mb-4">👤</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-3">أدوار ومسؤوليات وقت الحوادث</h2>
+            <p class="text-gray-500">تحديد واضح للمسؤوليات أثناء التعامل مع الحوادث</p>
+          </div>
+          
+          <div class="grid md:grid-cols-2 gap-6">
+            
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border-2 border-blue-200">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="text-4xl">👨‍💼</span>
+                <h3 class="text-xl font-bold text-blue-800">دور المسؤول/المدير</h3>
+              </div>
+              <ul class="space-y-3 text-blue-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500">•</span>
+                  <span>اتخاذ القرارات الحاسمة والسريعة</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500">•</span>
+                  <span>التنسيق مع الفرق التقنية والإدارية</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500">•</span>
+                  <span>إبلاغ الإدارة العليا والجهات المختصة</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500">•</span>
+                  <span>متابعة تنفيذ خطة الاستجابة</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl p-6 border-2 border-emerald-200">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="text-4xl">👨‍💻</span>
+                <h3 class="text-xl font-bold text-emerald-800">دور الموظف</h3>
+              </div>
+              <ul class="space-y-3 text-emerald-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500">•</span>
+                  <span>الإبلاغ الفوري عن أي نشاط مشبوه</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500">•</span>
+                  <span>عدم التفاعل مع الرسائل المشبوهة</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500">•</span>
+                  <span>التعاون مع فريق الأمن في التحقيق</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500">•</span>
+                  <span>تغيير كلمات المرور عند الطلب</span>
+                </li>
+              </ul>
+            </div>
+            
+          </div>
+          
+        </div>
+      </section>
+
+      <section class="py-12 px-6 bg-gray-50">
+        <div class="max-w-5xl mx-auto">
+          
+          <div class="grid md:grid-cols-2 gap-8">
+            
+            <div class="bg-white rounded-2xl p-6 card-shadow">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="section-icon bg-indigo-100 text-indigo-600">📞</div>
+                <h3 class="text-2xl font-bold text-gray-800">خطط الاتصال</h3>
+              </div>
+              
+              <p class="text-gray-600 mb-4">
+                إجراءات التواصل مع المتضررين من هجمات التصيد:
+              </p>
+              
+              <div class="space-y-3">
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                  <h4 class="font-bold text-indigo-800 mb-1">الإبلاغ الداخلي</h4>
+                  <p class="text-indigo-600 text-sm">إخطار جميع الموظفين المحتمل تأثرهم</p>
+                </div>
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                  <h4 class="font-bold text-indigo-800 mb-1">التواصل الخارجي</h4>
+                  <p class="text-indigo-600 text-sm">إبلاغ العملاء والشركاء عند الضرورة</p>
+                </div>
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                  <h4 class="font-bold text-indigo-800 mb-1">التوثيق</h4>
+                  <p class="text-indigo-600 text-sm">تسجيل جميع الاتصالات والإجراءات</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 card-shadow">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="section-icon bg-emerald-100 text-emerald-600">🔄</div>
+                <h3 class="text-2xl font-bold text-gray-800">خطط التعافي</h3>
+              </div>
+              
+              <p class="text-gray-600 mb-4">
+                خطوات استعادة العمليات بعد الحادثة:
+              </p>
+              
+              <div class="space-y-3">
+                <div class="bg-emerald-50 p-4 rounded-xl">
+                  <h4 class="font-bold text-emerald-800 mb-1">استعادة الأنظمة</h4>
+                  <p class="text-emerald-600 text-sm">إعادة تشغيل الأنظمة المتأثرة بشكل آمن</p>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-xl">
+                  <h4 class="font-bold text-emerald-800 mb-1">استعادة الحسابات</h4>
+                  <p class="text-emerald-600 text-sm">تأمين وإعادة تعيين الحسابات المخترقة</p>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-xl">
+                  <h4 class="font-bold text-emerald-800 mb-1">التحقق من البيانات</h4>
+                  <p class="text-emerald-600 text-sm">فحص سلامة البيانات والنسخ الاحتياطية</p>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+          
+        </div>
+      </section>
+
+      <section class="py-12 px-6 bg-white page-break">
+        <div class="max-w-5xl mx-auto">
+          
+          <div class="text-center mb-10">
+            <div class="section-icon bg-orange-100 text-orange-600 mx-auto mb-4">🎭</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-3">سيناريوهات هجمات التصيد</h2>
+            <p class="text-gray-500">أنواع الهجمات المحاكاة في المشروع</p>
+          </div>
+          
+          <div class="grid md:grid-cols-3 gap-6">
+            
+            <div class="scenario-card border-red-500 bg-white rounded-2xl p-6 card-shadow">
+              <div class="text-4xl mb-4">🔑</div>
+              <h3 class="text-xl font-bold text-gray-800 mb-3">تصيد كلمات المرور</h3>
+              <p class="text-gray-600 mb-4">
+                محاكاة صفحات تسجيل دخول مزيفة لسرقة بيانات الاعتماد من الموظفين.
+              </p>
+              <div class="bg-red-50 p-3 rounded-lg">
+                <p class="text-red-700 text-sm font-medium">⚠️ الخطر: سرقة الحسابات</p>
+              </div>
+            </div>
+            
+            <div class="scenario-card border-orange-500 bg-white rounded-2xl p-6 card-shadow">
+              <div class="text-4xl mb-4">📎</div>
+              <h3 class="text-xl font-bold text-gray-800 mb-3">مرفقات ضارة</h3>
+              <p class="text-gray-600 mb-4">
+                إرسال ملفات تبدو شرعية تحتوي على برمجيات خبيثة أو روابط ضارة.
+              </p>
+              <div class="bg-orange-50 p-3 rounded-lg">
+                <p class="text-orange-700 text-sm font-medium">⚠️ الخطر: اختراق الأجهزة</p>
+              </div>
+            </div>
+            
+            <div class="scenario-card border-purple-500 bg-white rounded-2xl p-6 card-shadow">
+              <div class="text-4xl mb-4">🎭</div>
+              <h3 class="text-xl font-bold text-gray-800 mb-3">انتحال الهوية</h3>
+              <p class="text-gray-600 mb-4">
+                التظاهر بأنك مدير أو جهة موثوقة لخداع الموظفين وكسب ثقتهم.
+              </p>
+              <div class="bg-purple-50 p-3 rounded-lg">
+                <p class="text-purple-700 text-sm font-medium">⚠️ الخطر: الهندسة الاجتماعية</p>
+              </div>
+            </div>
+            
+          </div>
+          
+          <div class="mt-10 bg-gradient-to-r from-emerald-500 to-blue-600 rounded-2xl p-8 text-white">
+            <h3 class="text-2xl font-bold mb-6 text-center">🛡️ نصائح للحماية من جميع السيناريوهات</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-center gap-3 bg-white/10 p-4 rounded-xl">
+                <span class="text-2xl">✅</span>
+                <span>تحقق دائماً من عنوان المرسل</span>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 p-4 rounded-xl">
+                <span class="text-2xl">✅</span>
+                <span>لا تفتح مرفقات غير متوقعة</span>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 p-4 rounded-xl">
+                <span class="text-2xl">✅</span>
+                <span>تأكد من الروابط قبل النقر عليها</span>
+              </div>
+              <div class="flex items-center gap-3 bg-white/10 p-4 rounded-xl">
+                <span class="text-2xl">✅</span>
+                <span>أبلغ فوراً عن أي نشاط مشبوه</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <section class="py-12 px-6 bg-gray-50">
+        <div class="max-w-5xl mx-auto">
+          
+          <div class="bg-white rounded-2xl p-8 card-shadow text-center">
+            <div class="text-6xl mb-6">🎯</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">الخلاصة</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed mb-8">
+              يُظهر هذا المشروع أن <strong class="text-red-600">العامل البشري</strong> هو أضعف حلقة في سلسلة الأمن السيبراني. 
+              من خلال التوعية والتدريب والاستعداد، يمكننا تحويل الموظفين من نقطة ضعف إلى <strong class="text-emerald-600">خط دفاع أول</strong> ضد هجمات التصيد الاحتيالي.
+            </p>
+            
+            <div class="inline-flex flex-col items-center gap-2 bg-gray-100 px-8 py-4 rounded-2xl">
+              <span class="text-gray-600">مشروع  - جامعة جازان</span>
+              <span class="font-bold text-gray-800">كلية الهندسة وعلوم الحاسب</span>
+              <span class="text-emerald-600">تحت إشراف د. محمد جعبور</span>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <footer class="gradient-header text-white py-8 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+          <p class="text-emerald-200 mb-2">جميع الحقوق محفوظة ©️ 2026</p>
+          <p class="font-bold">جامعة جازان - كلية الهندسة وعلوم الحاسب</p>
+        </div>
+      </footer>
+      
+    </div>
+
+    <div class="back-home-container no-print">
+        <a href="index.html" class="back-home-btn">
+            <span>العودة للقائمة الرئيسية</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+    </div>
+
+  </div>
+
+  <script>
+    // Configuration
+    const defaultConfig = {
+      company_name: 'Jaz',
+      project_title: 'اختبار الثغرات البشرية عبر هجمات التصيد الاحتيالي',
+      primary_color: '#1e3a5f',
+      secondary_color: '#1a4d2e',
+      text_color: '#1f2937',
+      accent_color: '#059669',
+      background_color: '#f9fafb'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                cfg.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => cfg.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                cfg.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (value) => {
+                cfg.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                cfg.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            },
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (value) => {
+                cfg.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['company_name', cfg.company_name || defaultConfig.company_name],
+          ['project_title', cfg.project_title || defaultConfig.project_title]
+        ])
+      });
+    }
+
+    function updateUI() {
+      const companyDisplay = document.getElementById('company-display');
+      if (companyDisplay) {
+        companyDisplay.textContent = 'شركة ' + (config.company_name || defaultConfig.company_name);
+      }
+
+      const mainTitle = document.getElementById('main-title');
+      if (mainTitle) {
+        mainTitle.textContent = config.project_title || defaultConfig.project_title;
+      }
+
+      // Update colors
+      document.documentElement.style.setProperty('--primary-color', config.primary_color || defaultConfig.primary_color);
+      document.documentElement.style.setProperty('--secondary-color', config.secondary_color || defaultConfig.secondary_color);
+      document.documentElement.style.setProperty('--text-color', config.text_color || defaultConfig.text_color);
+      document.documentElement.style.setProperty('--accent-color', config.accent_color || defaultConfig.accent_color);
+      document.documentElement.style.setProperty('--background-color', config.background_color || defaultConfig.background_color);
+    }
+
+    // PDF Download Function
+    async function downloadPDF() {
+      const element = document.getElementById('report-content');
+      const button = document.querySelector('.btn-download');
+      
+      // Show loading state
+      const originalContent = button.innerHTML;
+      button.innerHTML = `
+        <svg class="animate-spin h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        جاري التحميل...
+      `;
+      button.disabled = true;
+
+      const opt = {
+        margin: [10, 10, 10, 10],
+        filename: 'تقرير_مشروع_الامن_السيبراني_جامعة_جازان.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { 
+          scale: 2,
+          useCORS: true,
+          letterRendering: true
+        },
+        jsPDF: { 
+          unit: 'mm', 
+          format: 'a4', 
+          orientation: 'portrait'
+        },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+      };
+
+      try {
+        await html2pdf().set(opt).from(element).save();
+      } catch (error) {
+        console.error('PDF generation error:', error);
+      } finally {
+        // Restore button
+        button.innerHTML = originalContent;
+        button.disabled = false;
+      }
+    }
+
+    // Initial UI update
+    updateUI();
+  </script>
+</body>
+</html>

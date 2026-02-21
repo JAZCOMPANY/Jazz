@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="ar" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAZC OMPANY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      direction: rtl;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    html, body, #app {
+      height: 100%;
+    }
+    .phase-card {
+      transition: all 0.3s ease;
+    }
+    .phase-card:hover {
+      transform: translateY(-2px);
+    }
+    .scenario-btn {
+      transition: all 0.2s ease;
+    }
+    .scenario-btn:hover {
+      transform: scale(1.02);
+    }
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide {
+      animation: slide-in 0.3s ease;
+    }
+    /* إضافة تنسيق الزر الفخم */
+    .back-btn {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .back-btn:hover {
+      background: rgba(220, 38, 38, 0.2);
+      border-color: rgba(220, 38, 38, 0.5);
+      transform: translateX(5px);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-slate-950 text-white overflow-auto">
+  <div id="app" class="h-full w-full bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950"><header class="bg-gradient-to-r from-red-950 via-slate-900 to-slate-900 border-b border-red-900/50 px-6 py-6 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto">
+     <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-3">
+       <a href="index.html" class="back-btn ml-4 flex items-center gap-2 px-4 py-2 rounded-xl text-slate-300 hover:text-white group">
+         <svg class="w-5 h-5 rotate-180 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+         </svg>
+         <span class="text-sm font-medium">العودة</span>
+       </a>
+       <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center shadow-lg">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+       </div>
+       <div>
+        <h1 id="main-title" class="text-2xl font-bold text-white">دليل الاستجابة للحوادث</h1>
+        <p id="org-name" class="text-sm text-red-400">JAZ COMPANY</p>
+       </div>
+      </div>
+      <div class="flex items-center gap-4">
+       <div id="status-box" class="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/50"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span class="text-sm text-emerald-400 font-medium">جاهز للعمل</span>
+       </div>
+      </div>
+     </div>
+     <p id="ir-info" class="text-xs text-slate-400">فريق الاستجابة السريعة | الإصدار 3.0</p>
+    </div>
+   </header><div class="bg-slate-900/50 border-b border-slate-800 px-6 py-4 sticky top-16 z-40">
+    <div class="max-w-7xl mx-auto">
+     <div class="flex gap-2 overflow-x-auto pb-2"><button onclick="switchTab('playbook')" id="tab-playbook" class="tab-btn px-5 py-2 rounded-lg font-semibold whitespace-nowrap transition-all bg-red-500/20 text-red-400 border border-red-500/30"> 📋 دليل العمل </button> <button onclick="switchTab('roles')" id="tab-roles" class="tab-btn px-5 py-2 rounded-lg font-semibold whitespace-nowrap transition-all bg-slate-800 text-slate-400 hover:bg-slate-700"> 👥 الأدوار والمسؤوليات </button> <button onclick="switchTab('communication')" id="tab-communication" class="tab-btn px-5 py-2 rounded-lg font-semibold whitespace-nowrap transition-all bg-slate-800 text-slate-400 hover:bg-slate-700"> 📢 خطط الاتصال </button> <button onclick="switchTab('recovery')" id="tab-recovery" class="tab-btn px-5 py-2 rounded-lg font-semibold whitespace-nowrap transition-all bg-slate-800 text-slate-400 hover:bg-slate-700"> 🔄 خطط التعافي </button> <button onclick="switchTab('scenarios')" id="tab-scenarios" class="tab-btn px-5 py-2 rounded-lg font-semibold whitespace-nowrap transition-all bg-slate-800 text-slate-400 hover:bg-slate-700"> 🎯 السيناريوهات </button> <button onclick="switchTab('testing')" id="tab-testing" class="tab-btn px-5 py-2 rounded-lg font-semibold whitespace-nowrap transition-all bg-slate-800 text-slate-400 hover:bg-slate-700"> ✅ اختبار الدليل </button>
+     </div>
+    </div>
+   </div><main class="max-w-7xl mx-auto px-6 py-8"><div id="content-playbook" class="tab-content">
+     <div class="grid gap-8"><div class="phase-card bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-amber-700/30 overflow-hidden">
+       <div class="flex items-center gap-3 px-6 py-5 bg-gradient-to-r from-amber-500/20 to-amber-600/10 border-b border-amber-700/30"><span class="w-8 h-8 rounded-full bg-amber-500/30 flex items-center justify-center text-amber-400 font-bold">1</span>
+        <h2 class="text-lg font-bold text-amber-400">المرحلة الأولى: الكشف والتحديد</h2><span class="ml-auto mono text-xs text-slate-400">0-15 دقيقة</span>
+       </div>
+       <div class="p-6 space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-amber-400 mb-3">🔍 مؤشرات الكشف</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">•</span> بلاغ من موظف عن بريد مريب</li>
+           <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">•</span> أداة الأمان علمت بالرسالة</li>
+           <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">•</span> محاولات دخول غير عادية</li>
+           <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">•</span> موظف ينقر على رابط مريب</li>
+           <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">•</span> تنبيهات من أنظمة المراقبة</li>
+          </ul>
+         </div>
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-amber-400 mb-3">⚡ الخطوات الفورية</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">✓</span> توثيق الوقت والتفاصيل</li>
+           <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">✓</span> الحفاظ على البريد الأصلي</li>
+           <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">✓</span> تحديد جميع المستخدمين المتأثرين</li>
+           <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">✓</span> تنبيه قائد فريق الأمان</li>
+           <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">✓</span> فتح تذكرة حادثة</li>
+          </ul>
+         </div>
+        </div>
+        <div class="bg-slate-900/70 rounded-lg p-4 border border-amber-500/20">
+         <p class="text-sm text-slate-300"><span class="text-amber-400 font-semibold">المسؤول:</span> أي موظف يكتشف الحادثة</p>
+        </div>
+       </div>
+      </div><div class="phase-card bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-red-700/30 overflow-hidden">
+       <div class="flex items-center gap-3 px-6 py-5 bg-gradient-to-r from-red-500/20 to-red-600/10 border-b border-red-700/30"><span class="w-8 h-8 rounded-full bg-red-500/30 flex items-center justify-center text-red-400 font-bold">2</span>
+        <h2 class="text-lg font-bold text-red-400">المرحلة الثانية: الاحتواء</h2><span class="ml-auto mono text-xs text-slate-400">15-60 دقيقة</span>
+       </div>
+       <div class="p-6 space-y-4">
+        <div class="grid md:grid-cols-3 gap-4">
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-red-400 mb-3">🔒 أمان الحسابات</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li>✓ إعادة تعيين كلمات المرور المخترقة</li>
+           <li>✓ فرض إعادة تسجيل المصادقة ثنائية</li>
+           <li>✓ إلغاء جميع الجلسات النشطة</li>
+           <li>✓ تعطيل الحسابات إذا لزم الأمر</li>
+           <li>✓ مراجعة سجلات الدخول</li>
+          </ul>
+         </div>
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-red-400 mb-3">📧 إجراءات البريد</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li>✓ حجب نطاق/عنوان المرسل</li>
+           <li>✓ حذف الرسالة من جميع صناديق البريد</li>
+           <li>✓ حجب الروابط الخطرة</li>
+           <li>✓ تحديث مرشحات البريد</li>
+           <li>✓ إرسال تنبيه للمستخدمين</li>
+          </ul>
+         </div>
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-red-400 mb-3">🖥️ إجراءات الأجهزة</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li>✓ عزل أجهزة العمل المتأثرة</li>
+           <li>✓ تشغيل فحوصات مكافحة البرامج</li>
+           <li>✓ البحث عن آليات الاستمرار</li>
+           <li>✓ مراجعة التطبيقات المثبتة</li>
+           <li>✓ فحص سجلات النظام</li>
+          </ul>
+         </div>
+        </div>
+        <div class="bg-slate-900/70 rounded-lg p-4 border border-red-500/20">
+         <p class="text-sm text-slate-300"><span class="text-red-400 font-semibold">المسؤول:</span> قائد فريق التقنية + عمليات الـ IT</p>
+        </div>
+       </div>
+      </div><div class="phase-card bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-purple-700/30 overflow-hidden">
+       <div class="flex items-center gap-3 px-6 py-5 bg-gradient-to-r from-purple-500/20 to-purple-600/10 border-b border-purple-700/30"><span class="w-8 h-8 rounded-full bg-purple-500/30 flex items-center justify-center text-purple-400 font-bold">3</span>
+        <h2 class="text-lg font-bold text-purple-400">المرحلة الثالثة: الاستئصال والتحليل</h2><span class="ml-auto mono text-xs text-slate-400">1-4 ساعات</span>
+       </div>
+       <div class="p-6 space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-purple-400 mb-3">🔬 التحليل الجنائي</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li>✓ تحليل رؤوس البريد البيانات الوصفية</li>
+           <li>✓ فحص الروابط والمرفقات الخطرة</li>
+           <li>✓ مراجعة سجلات المصادقة</li>
+           <li>✓ فحص سجلات وصول البيانات</li>
+           <li>✓ توثيق الخط الزمني للهجوم</li>
+           <li>✓ استخراج مؤشرات التهديد (IOCs)</li>
+          </ul>
+         </div>
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-purple-400 mb-3">🧹 مهام التنظيف</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li>✓ إزالة أي برامج ضارة</li>
+           <li>✓ مسح ذاكرة التخزين المؤقتة</li>
+           <li>✓ التحقق من عدم وجود نقاط دخول</li>
+           <li>✓ فحص الحركة الجانبية</li>
+           <li>✓ التحقق من سلامة النظام</li>
+           <li>✓ إعادة تشغيل الأجهزة</li>
+          </ul>
+         </div>
+        </div>
+        <div class="bg-slate-900/70 rounded-lg p-4 border border-purple-500/20">
+         <p class="text-sm text-slate-300"><span class="text-purple-400 font-semibold">المسؤول:</span> قائد فريق التقنية + متخصصو الأمن</p>
+        </div>
+       </div>
+      </div><div class="phase-card bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-emerald-700/30 overflow-hidden">
+       <div class="flex items-center gap-3 px-6 py-5 bg-gradient-to-r from-emerald-500/20 to-emerald-600/10 border-b border-emerald-700/30"><span class="w-8 h-8 rounded-full bg-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold">4</span>
+        <h2 class="text-lg font-bold text-emerald-400">المرحلة الرابعة: التعافي والتحقق</h2><span class="ml-auto mono text-xs text-slate-400">4-24 ساعة</span>
+       </div>
+       <div class="p-6 space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-emerald-400 mb-3">🔄 استعادة الأنظمة</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li>✓ استعادة الأنظمة من النسخ النظيفة</li>
+           <li>✓ إعادة تفعيل الحسابات بكلمات مرور جديدة</li>
+           <li>✓ التحقق من جاهزية جميع الأنظمة</li>
+           <li>✓ مراقبة النشاط المتكرر</li>
+           <li>✓ اختبار وظائف النظام الحرجة</li>
+          </ul>
+         </div>
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-emerald-400 mb-3">✅ التحقق من الاستعادة</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li>✓ التحقق من الاتصال بالشبكة</li>
+           <li>✓ تأكيد عمل المصادقة ثنائية</li>
+           <li>✓ اختبار الوصول للبيانات الحساسة</li>
+           <li>✓ مراجعة تقارير أداء النظام</li>
+           <li>✓ إعادة تشغيل أدوات المراقبة</li>
+          </ul>
+         </div>
+        </div>
+        <div class="bg-slate-900/70 rounded-lg p-4 border border-emerald-500/20">
+         <p class="text-sm text-slate-300"><span class="text-emerald-400 font-semibold">المسؤول:</span> عمليات الـ IT + قائد فريق التقنية</p>
+        </div>
+       </div>
+      </div><div class="phase-card bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-blue-700/30 overflow-hidden">
+       <div class="flex items-center gap-3 px-6 py-5 bg-gradient-to-r from-blue-500/20 to-blue-600/10 border-b border-blue-700/30"><span class="w-8 h-8 rounded-full bg-blue-500/30 flex items-center justify-center text-blue-400 font-bold">5</span>
+        <h2 class="text-lg font-bold text-blue-400">المرحلة الخامسة: مراجعة ما بعد الحادثة</h2><span class="ml-auto mono text-xs text-slate-400">24-72 ساعة</span>
+       </div>
+       <div class="p-6 space-y-4">
+        <div class="grid md:grid-cols-3 gap-4">
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-blue-400 mb-3">📝 التوثيق</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li>✓ إكمال تقرير الحادثة</li>
+           <li>✓ الخط الزمني الكامل</li>
+           <li>✓ جميع الإجراءات المتخذة</li>
+           <li>✓ الأدلة المحفوظة</li>
+           <li>✓ تقدير التأثير</li>
+          </ul>
+         </div>
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-blue-400 mb-3">🎓 التدريب والتوعية</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li>✓ تحديث التدريب الأمني</li>
+           <li>✓ مشاركة الدروس المستفادة</li>
+           <li>✓ محاكاة تصيد موجهة</li>
+           <li>✓ الاعتراف بالمبلغين</li>
+           <li>✓ ندوات أمان المستخدم</li>
+          </ul>
+         </div>
+         <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+          <h3 class="font-semibold text-blue-400 mb-3">🛡️ تحسين الضوابط</h3>
+          <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+           <li>✓ تحديث قواعد الكشف</li>
+           <li>✓ تعزيز مرشح البريد</li>
+           <li>✓ مراجعة التحكم في الوصول</li>
+           <li>✓ تحديث الدليل</li>
+           <li>✓ اختبار الاستعادة من النسخ</li>
+          </ul>
+         </div>
+        </div>
+        <div class="bg-slate-900/70 rounded-lg p-4 border border-blue-500/20">
+         <p class="text-sm text-slate-300"><span class="text-blue-400 font-semibold">المسؤول:</span> قائد فريق الأمان + CISO</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><div id="content-roles" class="tab-content hidden">
+     <div class="grid md:grid-cols-2 gap-6 mb-8"><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-red-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-red-500/20 to-red-600/10 border-b border-red-700/30">
+        <div class="flex items-center gap-3"><span class="text-3xl">👑</span>
+         <div>
+          <h3 class="font-bold text-red-400">قائد الحادثة</h3>
+          <p id="ic-title" class="text-sm text-slate-400">قائد فريق الأمان</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6 space-y-3">
+        <ul class="space-y-2 text-sm text-slate-300">
+         <li class="flex items-start gap-2"><span class="text-red-400">→</span> مسؤولية إجمالية عن الحادثة</li>
+         <li class="flex items-start gap-2"><span class="text-red-400">→</span> اتخاذ القرارات الحاسمة</li>
+         <li class="flex items-start gap-2"><span class="text-red-400">→</span> التصعيد للقيادة العليا</li>
+         <li class="flex items-start gap-2"><span class="text-red-400">→</span> تخصيص الموارد والأولويات</li>
+         <li class="flex items-start gap-2"><span class="text-red-400">→</span> الموافقة النهائية على الإجراءات</li>
+         <li class="flex items-start gap-2"><span class="text-red-400">→</span> قيادة مراجعة ما بعد الحادثة</li>
+        </ul>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-purple-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-purple-500/20 to-purple-600/10 border-b border-purple-700/30">
+        <div class="flex items-center gap-3"><span class="text-3xl">🔧</span>
+         <div>
+          <h3 class="font-bold text-purple-400">قائد فريق التقنية</h3>
+          <p class="text-sm text-slate-400">مهندس الأمان الرئيسي</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6 space-y-3">
+        <ul class="space-y-2 text-sm text-slate-300">
+         <li class="flex items-start gap-2"><span class="text-purple-400">→</span> التحليل التقني والجنائي</li>
+         <li class="flex items-start gap-2"><span class="text-purple-400">→</span> تحليل البرامج الضارة</li>
+         <li class="flex items-start gap-2"><span class="text-purple-400">→</span> عزل الأنظمة وكبح الأضرار</li>
+         <li class="flex items-start gap-2"><span class="text-purple-400">→</span> جمع وحفظ الأدلة</li>
+         <li class="flex items-start gap-2"><span class="text-purple-400">→</span> إرشادات الاستعادة التقنية</li>
+         <li class="flex items-start gap-2"><span class="text-purple-400">→</span> استخراج مؤشرات التهديد</li>
+        </ul>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-blue-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-blue-500/20 to-blue-600/10 border-b border-blue-700/30">
+        <div class="flex items-center gap-3"><span class="text-3xl">📢</span>
+         <div>
+          <h3 class="font-bold text-blue-400">قائد الاتصالات</h3>
+          <p class="text-sm text-slate-400">مدير التوعية الأمنية</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6 space-y-3">
+        <ul class="space-y-2 text-sm text-slate-300">
+         <li class="flex items-start gap-2"><span class="text-blue-400">→</span> إخطار المستخدمين المتأثرين</li>
+         <li class="flex items-start gap-2"><span class="text-blue-400">→</span> إعداد إحاطات القيادة</li>
+         <li class="flex items-start gap-2"><span class="text-blue-400">→</span> الاتصالات على مستوى المنظمة</li>
+         <li class="flex items-start gap-2"><span class="text-blue-400">→</span> تنسيق الأطراف الخارجية</li>
+         <li class="flex items-start gap-2"><span class="text-blue-400">→</span> إعداد التقارير والتوثيق</li>
+         <li class="flex items-start gap-2"><span class="text-blue-400">→</span> الرد على الاستعلامات</li>
+        </ul>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-emerald-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-emerald-500/20 to-emerald-600/10 border-b border-emerald-700/30">
+        <div class="flex items-center gap-3"><span class="text-3xl">🖥️</span>
+         <div>
+          <h3 class="font-bold text-emerald-400">عمليات الـ IT</h3>
+          <p class="text-sm text-slate-400">فريق دعم تكنولوجيا المعلومات</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6 space-y-3">
+        <ul class="space-y-2 text-sm text-slate-300">
+         <li class="flex items-start gap-2"><span class="text-emerald-400">→</span> إعادة تعيين كلمات مرور الحسابات</li>
+         <li class="flex items-start gap-2"><span class="text-emerald-400">→</span> عزل وفحص الأجهزة</li>
+         <li class="flex items-start gap-2"><span class="text-emerald-400">→</span> تحديث مرشحات البريد</li>
+         <li class="flex items-start gap-2"><span class="text-emerald-400">→</span> استعادة الأنظمة من النسخ</li>
+         <li class="flex items-start gap-2"><span class="text-emerald-400">→</span> دعم المستخدمين أثناء الحادثة</li>
+         <li class="flex items-start gap-2"><span class="text-emerald-400">→</span> إدارة الخوادم والشبكات</li>
+        </ul>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-amber-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-amber-500/20 to-amber-600/10 border-b border-amber-700/30">
+        <div class="flex items-center gap-3"><span class="text-3xl">🏛️</span>
+         <div>
+          <h3 class="font-bold text-amber-400">CISO/مدير الأمان</h3>
+          <p id="ciso-title" class="text-sm text-slate-400">رئيس الأمن المعلوماتي</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6 space-y-3">
+        <ul class="space-y-2 text-sm text-slate-300">
+         <li class="flex items-start gap-2"><span class="text-amber-400">→</span> الإشراف على فريق الاستجابة</li>
+         <li class="flex items-start gap-2"><span class="text-amber-400">→</span> إخطار الإدارة التنفيذية</li>
+         <li class="flex items-start gap-2"><span class="text-amber-400">→</span> قرارات تصعيد قانونية/تنظيمية</li>
+         <li class="flex items-start gap-2"><span class="text-amber-400">→</span> إدارة العلاقات الخارجية</li>
+         <li class="flex items-start gap-2"><span class="text-amber-400">→</span> الموافقة على استراتيجيات الاستجابة</li>
+         <li class="flex items-start gap-2"><span class="text-amber-400">→</span> مراجعة تحسينات الضوابط</li>
+        </ul>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-cyan-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-cyan-500/20 to-cyan-600/10 border-b border-cyan-700/30">
+        <div class="flex items-center gap-3"><span class="text-3xl">⚖️</span>
+         <div>
+          <h3 class="font-bold text-cyan-400">الشؤون القانونية والامتثال</h3>
+          <p class="text-sm text-slate-400">المستشار القانوني</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6 space-y-3">
+        <ul class="space-y-2 text-sm text-slate-300">
+         <li class="flex items-start gap-2"><span class="text-cyan-400">→</span> التوجيه القانوني للاستجابة</li>
+         <li class="flex items-start gap-2"><span class="text-cyan-400">→</span> متطلبات الإفصاح التنظيمي</li>
+         <li class="flex items-start gap-2"><span class="text-cyan-400">→</span> حماية الامتيازات المحامي-عميل</li>
+         <li class="flex items-start gap-2"><span class="text-cyan-400">→</span> جوانب الخصوصية والبيانات</li>
+         <li class="flex items-start gap-2"><span class="text-cyan-400">→</span> معالجة الجهات الخارجية</li>
+         <li class="flex items-start gap-2"><span class="text-cyan-400">→</span> الاحتفاظ بالأدلة</li>
+        </ul>
+       </div>
+      </div>
+     </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-slate-700 p-8 mb-8">
+      <h3 class="text-lg font-bold text-white mb-6">📊 مصفوفة التصعيد والاتصال</h3>
+      <div class="overflow-x-auto">
+       <table class="w-full text-sm">
+        <thead>
+         <tr class="border-b border-slate-700">
+          <th class="text-right py-3 px-4 text-slate-400">مستوى التصعيد</th>
+          <th class="text-right py-3 px-4 text-slate-400">من المسؤول</th>
+          <th class="text-right py-3 px-4 text-slate-400">إلى من</th>
+          <th class="text-right py-3 px-4 text-slate-400">الوقت</th>
+          <th class="text-right py-3 px-4 text-slate-400">الطريقة</th>
+         </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-700">
+         <tr class="bg-slate-900/30">
+          <td class="py-3 px-4 text-emerald-400">المستوى 1</td>
+          <td class="py-3 px-4 text-slate-300">أي موظف</td>
+          <td class="py-3 px-4 text-slate-300">IT Help Desk</td>
+          <td class="py-3 px-4 text-slate-300">فوري</td>
+          <td class="py-3 px-4 text-slate-300">بريد/هاتف</td>
+         </tr>
+         <tr class="bg-slate-900/30">
+          <td class="py-3 px-4 text-amber-400">المستوى 2</td>
+          <td class="py-3 px-4 text-slate-300">IT Help Desk</td>
+          <td class="py-3 px-4 text-slate-300">قائد فريق التقنية</td>
+          <td class="py-3 px-4 text-slate-300">خلال 5 دقائق</td>
+          <td class="py-3 px-4 text-slate-300">هاتف</td>
+         </tr>
+         <tr class="bg-slate-900/30">
+          <td class="py-3 px-4 text-red-400">المستوى 3</td>
+          <td class="py-3 px-4 text-slate-300">قائد التقنية</td>
+          <td class="py-3 px-4 text-slate-300">قائد الحادثة</td>
+          <td class="py-3 px-4 text-slate-300">خلال 10 دقائق</td>
+          <td class="py-3 px-4 text-slate-300">هاتف + بريد</td>
+         </tr>
+         <tr class="bg-slate-900/30">
+          <td class="py-3 px-4 text-red-600">المستوى 4</td>
+          <td class="py-3 px-4 text-slate-300">قائد الحادثة</td>
+          <td class="py-3 px-4 text-slate-300">CISO والقيادة التنفيذية</td>
+          <td class="py-3 px-4 text-slate-300">خلال 15 دقيقة</td>
+          <td class="py-3 px-4 text-slate-300">هاتف مباشر</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div><div id="content-communication" class="tab-content hidden">
+     <div class="grid gap-6"><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-blue-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-blue-500/20 to-blue-600/10 border-b border-blue-700/30">
+        <h3 class="font-bold text-blue-400 flex items-center gap-2"><span>📧</span> الاتصالات الداخلية</h3>
+       </div>
+       <div class="p-6 space-y-4">
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-blue-500/20">
+         <h4 class="font-semibold text-blue-300 mb-2">للمستخدمين المتأثرين مباشرة</h4>
+         <p class="text-sm text-slate-300 mb-3 leading-relaxed">إخطار فوري بالحادثة والإجراءات الموصى بها</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>• المسؤول: قائد الاتصالات</li>
+          <li>• الوقت: خلال 30 دقيقة من الاكتشاف</li>
+          <li>• الطريقة: بريد إلكتروني + مكالمة هاتفية</li>
+          <li>• المحتوى: ما حدث، الخطوات المتخذة، ماذا تفعل</li>
+         </ul>
+        </div>
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-blue-500/20">
+         <h4 class="font-semibold text-blue-300 mb-2">لجميع الموظفين</h4>
+         <p class="text-sm text-slate-300 mb-3 leading-relaxed">تنبيه تنظيمي عام مع إرشادات الأمان</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>• المسؤول: مدير التوعية الأمنية</li>
+          <li>• الوقت: خلال ساعة واحدة</li>
+          <li>• الطريقة: بريد إلكتروني جماعي</li>
+          <li>• المحتوى: الأعراض، التقارير، الأمان</li>
+         </ul>
+        </div>
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-blue-500/20">
+         <h4 class="font-semibold text-blue-300 mb-2">لقيادة الإدارات</h4>
+         <p class="text-sm text-slate-300 mb-3 leading-relaxed">إحاطة تفصيلية مع تأثير العمل</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>• المسؤول: CISO</li>
+          <li>• الوقت: خلال ساعتين</li>
+          <li>• الطريقة: اجتماع + تقرير مكتوب</li>
+          <li>• المحتوى: التأثير، الخطوات الزمنية، الاحتياجات</li>
+         </ul>
+        </div>
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-blue-500/20">
+         <h4 class="font-semibold text-blue-300 mb-2">للقيادة التنفيذية</h4>
+         <p class="text-sm text-slate-300 mb-3 leading-relaxed">إحاطة استراتيجية للقرارات</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>• المسؤول: CISO + المستشار القانوني</li>
+          <li>• الوقت: خلال ساعة واحدة (حسب الشدة)</li>
+          <li>• الطريقة: اجتماع + تقرير</li>
+          <li>• المحتوى: المخاطر، الالتزامات، الموارد المطلوبة</li>
+         </ul>
+        </div>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-purple-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-purple-500/20 to-purple-600/10 border-b border-purple-700/30">
+        <h3 class="font-bold text-purple-400 flex items-center gap-2"><span>🌍</span> الاتصالات الخارجية</h3>
+       </div>
+       <div class="p-6 space-y-4">
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-purple-500/20">
+         <h4 class="font-semibold text-purple-300 mb-2">للسلطات التنظيمية</h4>
+         <p class="text-sm text-slate-300 mb-3 leading-relaxed">إخطار حسب المتطلبات القانونية</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>• المسؤول: الشؤون القانونية + CISO</li>
+          <li>• الوقت: حسب التشريعات (عادة 24-72 ساعة)</li>
+          <li>• الطريقة: تقرير رسمي</li>
+          <li>• المحتوى: الحقائق، التأثير، الإجراءات</li>
+         </ul>
+        </div>
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-purple-500/20">
+         <h4 class="font-semibold text-purple-300 mb-2">للعملاء/الشركاء</h4>
+         <p class="text-sm text-slate-300 mb-3 leading-relaxed">إخطار إذا تأثرت بيانات العميل</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>• المسؤول: مدير العلاقات العامة + CISO</li>
+          <li>• الوقت: حسب متطلبات العقد</li>
+          <li>• الطريقة: خطاب رسمي</li>
+          <li>• المحتوى: البيانات المتأثرة، الخطوات المتخذة</li>
+         </ul>
+        </div>
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-purple-500/20">
+         <h4 class="font-semibold text-purple-300 mb-2">للإعلام (إن وجد)</h4>
+         <p class="text-sm text-slate-300 mb-3 leading-relaxed">بيان صحفي موحد (إذا لزم الأمر)</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>• المسؤول: العلاقات العامة</li>
+          <li>• الوقت: بتنسيق مع CISO</li>
+          <li>• الطريقة: بيان صحفي رسمي</li>
+          <li>• المحتوى: الرسالة المعتمدة فقط</li>
+         </ul>
+        </div>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-slate-700 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-slate-700/20 to-slate-600/10 border-b border-slate-700">
+        <h3 class="font-bold text-white flex items-center gap-2"><span>📝</span> نماذج الرسائل</h3>
+       </div>
+       <div class="p-6">
+        <div class="space-y-4">
+         <div class="bg-slate-900/50 rounded-lg p-4 border border-slate-700/50">
+          <p class="text-sm text-slate-400 mb-2 font-mono">Subject: تنبيه أمني - رسالة تصيد مكتشفة</p>
+          <p class="text-sm text-slate-300 leading-relaxed">عزيزي الموظفين,<br><br>
+            تم كشف محاولة تصيد إلكترونية. لا تنقر على الروابط أو تحمل المرفقات من رسائل غير موثوقة. إذا تلقيت البريد المريب، احذفه فوراً وأبلغ عن ir@company.com</p>
+         </div>
+         <div class="bg-slate-900/50 rounded-lg p-4 border border-slate-700/50">
+          <p class="text-sm text-slate-400 mb-2 font-mono">Subject: إخطار الأمان - إجراء مطلوب</p>
+          <p class="text-sm text-slate-300 leading-relaxed">عزيزي [الاسم],<br><br>
+            تم اكتشاف نشاط مريب على حسابك. يرجى:<br>
+            1. غير كلمة مرورك فوراً<br>
+            2. راجع نشاط الدخول الحديث<br>
+            3. اتصل بـ IT إذا لاحظت نشاطاً غير عادي</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><div id="content-recovery" class="tab-content hidden">
+     <div class="grid gap-6"><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-emerald-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-emerald-500/20 to-emerald-600/10 border-b border-emerald-700/30">
+        <h3 class="font-bold text-emerald-400 flex items-center gap-2"><span>🔄</span> خطوات استعادة الأنظمة</h3>
+       </div>
+       <div class="p-6 space-y-4">
+        <div class="space-y-3">
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">1</span>
+          <div>
+           <p class="font-semibold text-white">تقييم الأضرار والعزل</p>
+           <p class="text-sm text-slate-400 mt-1">تحديد جميع الأنظمة والبيانات المتأثرة</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">2</span>
+          <div>
+           <p class="font-semibold text-white">استعادة من النسخ الاحتياطية النظيفة</p>
+           <p class="text-sm text-slate-400 mt-1">استعادة البيانات والتطبيقات من نسخ آمنة معروفة</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">3</span>
+          <div>
+           <p class="font-semibold text-white">تطبيق آخر التحديثات الأمنية</p>
+           <p class="text-sm text-slate-400 mt-1">تثبيت جميع التصحيحات الأمنية والتحديثات</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">4</span>
+          <div>
+           <p class="font-semibold text-white">إعادة تشغيل الخدمات</p>
+           <p class="text-sm text-slate-400 mt-1">بدء الخدمات تدريجياً مع المراقبة</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">5</span>
+          <div>
+           <p class="font-semibold text-white">التحقق الشامل</p>
+           <p class="text-sm text-slate-400 mt-1">اختبار جميع الوظائف والأمان</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">6</span>
+          <div>
+           <p class="font-semibold text-white">العودة للعمليات الطبيعية</p>
+           <p class="text-sm text-slate-400 mt-1">عودة تدريجية للعمليات الكاملة</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-blue-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-blue-500/20 to-blue-600/10 border-b border-blue-700/30">
+        <h3 class="font-bold text-blue-400 flex items-center gap-2"><span>🔑</span> استعادة الحسابات</h3>
+       </div>
+       <div class="p-6 space-y-4">
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-blue-500/20">
+         <p class="font-semibold text-blue-300 mb-2">للحسابات المخترقة:</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>✓ إعادة تعيين كلمات المرور</li>
+          <li>✓ إلغاء جميع الجلسات النشطة</li>
+          <li>✓ إعادة تشغيل المصادقة الثنائية</li>
+          <li>✓ مراجعة سجلات الدخول</li>
+          <li>✓ تحديث معلومات الاسترجاع</li>
+         </ul>
+        </div>
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-blue-500/20">
+         <p class="font-semibold text-blue-300 mb-2">للمستخدمين المتأثرين:</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>✓ تقديم كلمات مرور مؤقتة آمنة</li>
+          <li>✓ إرشادات تغيير كلمة المرور</li>
+          <li>✓ تفعيل المصادقة الثنائية</li>
+          <li>✓ مراجعة إعدادات الأمان</li>
+          <li>✓ مراقبة نشاط الحساب</li>
+         </ul>
+        </div>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-purple-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-purple-500/20 to-purple-600/10 border-b border-purple-700/30">
+        <h3 class="font-bold text-purple-400 flex items-center gap-2"><span>✅</span> التحقق من البيانات</h3>
+       </div>
+       <div class="p-6 space-y-3">
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-purple-500/20">
+         <p class="font-semibold text-purple-300 mb-3">قائمة التحقق من السلامة:</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li class="flex items-center gap-2"><span class="text-purple-400">□</span> تحقق من عدم تغيير الملفات</li>
+          <li class="flex items-center gap-2"><span class="text-purple-400">□</span> تحقق من نزاهة قاعدة البيانات</li>
+          <li class="flex items-center gap-2"><span class="text-purple-400">□</span> تحقق من الحقوق والأذونات</li>
+          <li class="flex items-center gap-2"><span class="text-purple-400">□</span> تحقق من عدم وجود برامج ضارة</li>
+          <li class="flex items-center gap-2"><span class="text-purple-400">□</span> تحقق من تكامل التطبيقات</li>
+          <li class="flex items-center gap-2"><span class="text-purple-400">□</span> تحقق من التعريفات والسجلات</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><div id="content-scenarios" class="tab-content hidden">
+     <div class="grid md:grid-cols-3 gap-4 mb-8"><button onclick="loadScenario('credential')" class="scenario-btn bg-gradient-to-br from-amber-500/20 to-amber-600/10 rounded-xl border border-amber-500/40 p-6 text-right hover:border-amber-400/70 transition-all"> <span class="text-4xl mb-3 block">🎣</span> <h4 class="font-bold text-amber-400 mb-1">التصيد بكلمات المرور</h4><p class="text-sm text-slate-400">مستخدم ينقر على رابط وينسخ بيانات اعتماده</p></button> <button onclick="loadScenario('malware')" class="scenario-btn bg-gradient-to-br from-red-500/20 to-red-600/10 rounded-xl border border-red-500/40 p-6 text-right hover:border-red-400/70 transition-all"> <span class="text-4xl mb-3 block">💀</span> <h4 class="font-bold text-red-400 mb-1">مرفق برامج ضارة</h4><p class="text-sm text-slate-400">موظف يفتح مستند خطير من مرسل مزيف</p></button> <button onclick="loadScenario('bec')" class="scenario-btn bg-gradient-to-br from-purple-500/20 to-purple-600/10 rounded-xl border border-purple-500/40 p-6 text-right hover:border-purple-400/70 transition-all"> <span class="text-4xl mb-3 block">🎭</span> <h4 class="font-bold text-purple-400 mb-1">هجوم انتحال الهوية</h4><p class="text-sm text-slate-400">طلب تحويل أموال مننتحلاً صفة الرئيس التنفيذي</p></button>
+     </div><div id="scenario-detail" class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-slate-700 overflow-hidden">
+      <div class="px-6 py-6 bg-gradient-to-r from-slate-700/20 to-slate-600/10 border-b border-slate-700 text-center">
+       <p class="text-slate-400">اختر سيناريو أعلاه لبدء التدريب العملي</p>
+      </div>
+     </div>
+    </div><div id="content-testing" class="tab-content hidden">
+     <div class="grid gap-6"><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-emerald-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-emerald-500/20 to-emerald-600/10 border-b border-emerald-700/30">
+        <h3 class="font-bold text-emerald-400 flex items-center gap-2"><span>🧪</span> سيناريوهات اختبار الدليل</h3>
+       </div>
+       <div class="p-6 space-y-4">
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-emerald-500/20">
+         <h4 class="font-semibold text-emerald-300 mb-3">السيناريو 1: محاكاة التصيد البسيط</h4>
+         <p class="text-sm text-slate-300 mb-3">إرسال بريد تصيد وهمي والرد على المستخدمين الذين يبلغون عنه</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>• الهدف: قياس معدل التقرير والاستجابة</li>
+          <li>• المدة: 1-2 ساعة</li>
+          <li>• المشاركون: فريق الأمان + IT</li>
+          <li>• المقاييس: نسبة التقرير، وقت الاستجابة</li>
+         </ul>
+        </div>
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-emerald-500/20">
+         <h4 class="font-semibold text-emerald-300 mb-3">السيناريو 2: محاكاة حادثة متوسطة</h4>
+         <p class="text-sm text-slate-300 mb-3">تفعيل الدليل كاملاً مع فريق محاكاة مصغرة</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>• الهدف: اختبار الاستجابة والتنسيق</li>
+          <li>• المدة: 4-6 ساعات</li>
+          <li>• المشاركون: فريق الاستجابة الكامل</li>
+          <li>• المقاييس: الوقت، الفعالية، الثغرات</li>
+         </ul>
+        </div>
+        <div class="bg-slate-900/50 rounded-lg p-4 border border-emerald-500/20">
+         <h4 class="font-semibold text-emerald-300 mb-3">السيناريو 3: محاكاة حادثة حرجة</h4>
+         <p class="text-sm text-slate-300 mb-3">اختبار كامل يشمل جميع الأدوار والأقسام</p>
+         <ul class="space-y-2 text-sm text-slate-300">
+          <li>• الهدف: اختبار التصعيد والاتصالات</li>
+          <li>• المدة: يوم كامل</li>
+          <li>• المشاركون: المنظمة بأكملها</li>
+          <li>• المقاييس: التعافي، التنسيق، الدروس</li>
+         </ul>
+        </div>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-blue-700/30 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-blue-500/20 to-blue-600/10 border-b border-blue-700/30">
+        <h3 class="font-bold text-blue-400 flex items-center gap-2"><span>📊</span> مقاييس المراجعة</h3>
+       </div>
+       <div class="p-6">
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="bg-slate-900/50 rounded-lg p-4 border border-blue-500/20">
+          <h4 class="font-semibold text-blue-300 mb-3">مقاييس التوقيت</h4>
+          <ul class="space-y-2 text-sm text-slate-300">
+           <li>• وقت الكشف: ___ دقيقة</li>
+           <li>• وقت التصعيد: ___ دقيقة</li>
+           <li>• وقت الاحتواء: ___ دقيقة</li>
+           <li>• وقت التعافي: ___ ساعة</li>
+          </ul>
+         </div>
+         <div class="bg-slate-900/50 rounded-lg p-4 border border-blue-500/20">
+          <h4 class="font-semibold text-blue-300 mb-3">مقاييس الفعالية</h4>
+          <ul class="space-y-2 text-sm text-slate-300">
+           <li>• نسبة التقرير: ___٪</li>
+           <li>• اكتمال الدليل: ___٪</li>
+           <li>• التنسيق بين الأقسام: ___</li>
+           <li>• الالتزام بالعمليات: ___</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div><div class="bg-gradient-to-br from-slate-800 to-slate-800/50 rounded-2xl border border-slate-700 overflow-hidden">
+       <div class="px-6 py-5 bg-gradient-to-r from-slate-700/20 to-slate-600/10 border-b border-slate-700">
+        <h3 class="font-bold text-white flex items-center gap-2"><span>📈</span> تتبع التحسينات</h3>
+       </div>
+       <div class="p-6">
+        <div class="space-y-3">
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><input type="checkbox" class="mt-1" id="improvement1"> <label for="improvement1" class="text-sm text-slate-300">تحديث الدليل بناءً على الدروس المستفادة</label>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><input type="checkbox" class="mt-1" id="improvement2"> <label for="improvement2" class="text-sm text-slate-300">تحسين مرشحات البريد والكشف</label>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><input type="checkbox" class="mt-1" id="improvement3"> <label for="improvement3" class="text-sm text-slate-300">تدريب موظفين إضافيين</label>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><input type="checkbox" class="mt-1" id="improvement4"> <label for="improvement4" class="text-sm text-slate-300">تحسين قنوات الاتصال</label>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-slate-900/30 rounded-lg"><input type="checkbox" class="mt-1" id="improvement5"> <label for="improvement5" class="text-sm text-slate-300">تقوية ضوابط الوصول</label>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div>
+  <script>
+    // Default Configuration
+    const defaultConfig = {
+      org_name: 'مؤسستك',
+      security_lead: 'قائد فريق الأمان',
+      ciso_name: 'مدير الأمن المعلوماتي',
+      ir_email: 'ir@company.com'
+    };
+
+    let config = { ...defaultConfig };
+    let incidents = [];
+
+    // Scenario Loader
+    const scenarios = {
+      credential: {
+        title: '🎣 سيناريو التصيد بكلمات المرور',
+        severity: 'High',
+        severityColor: 'red',
+        description: 'موظف في قسم المالية استقبل بريد يبدو أنه من قسم تقنية المعلومات. البريد يطلب تحديث بيانات دخوله من خلال نقر على رابط. دخل الموظف بيانات اعتماده على صفحة تحاكي بوابة الشركة الأصلية.',
+        timeline: [
+          { time: '09:15 ص', event: 'استقبال البريد المزيف من قسم IT' },
+          { time: '09:22 ص', event: 'نقر الموظف على الرابط وإدخال بيانات الدخول' },
+          { time: '09:45 ص', event: 'شعر الموظف بالشك وأبلغ فريق IT' },
+          { time: '09:50 ص', event: 'استقبال فريق الأمان للتقرير' }
+        ],
+        actions: [
+          'إعادة تعيين بيانات اعتماد المستخدم فوراً وفرض MFA',
+          'فحص سجلات المصادقة للوصول غير المصرح',
+          'البحث عن رسائل مشابهة لمستخدمين آخرين',
+          'حجب النطاق المزيف على مستوى بوابة البريد',
+          'مراجعة نشاط البريد والملفات الحديث للمستخدم'
+        ],
+        questions: [
+          'هل تمكن المهاجم من الوصول لبيانات حساسة؟',
+          'هل تم استخدام بيانات الاعتماد للدخول قبل إعادة التعيين؟',
+          'كم عدد المستخدمين الآخرين الذين استقبلوا نفس البريد؟',
+          'هل تم إعداد قاعدة إعادة توجيه للبريد؟'
+        ]
+      },
+      malware: {
+        title: '💀 سيناريو مرفق برامج ضارة',
+        severity: 'Critical',
+        severityColor: 'red',
+        description: 'موظف في قسم الموارد البشرية فتح مستند Word بصيغة .docm مرسل من شخص يدعي أنه متقدم لوظيفة. طلب المستند تفعيل الماكروز، فقام الموظف بتفعيلها. بعد ذلك بدأ جهازه يعاني من بطء وسلوك غريب.',
+        timeline: [
+          { time: '02:30 م', event: 'استقبال بريد يحتوي على مرفق resume.docm' },
+          { time: '02:35 م', event: 'فتح المستند وتفعيل الماكروز' },
+          { time: '02:40 م', event: 'اكتشاف نشاط شبكة غير عادي من الجهاز' },
+          { time: '02:55 م', event: 'بلاغ من الموظف عن بطء الجهاز' }
+        ],
+        actions: [
+          'عزل الجهاز المصاب من الشبكة فوراً',
+          'حفظ صورة ذاكرة النظام والقرص للتحليل الجنائي',
+          'تحليل عمليات التنفيذ والاتصالات الشبكية',
+          'فحص جميع الأجهزة الأخرى عن مؤشرات تهديد مماثلة',
+          'حجب المرسل وبصمة الملف على جميع الأنظمة'
+        ],
+        questions: [
+          'ما العمليات التي تم تنفيذها بعد تفعيل الماكروز؟',
+          'هل تم نقل أو تشفير أي ملفات؟',
+          'هل انتشرت البرامج الضارة للأجهزة الأخرى؟',
+          'هل يوجد دليل على آليات استمرار الوجود؟'
+        ]
+      },
+      bec: {
+        title: '🎭 سيناريو انتحال الهوية BEC',
+        severity: 'High',
+        severityColor: 'amber',
+        description: 'مساعد الرئيس المالي استقبل بريد عاجل يبدو أنه من الرئيس التنفيذي. البريد يطلب تحويل مبلغ 85,000 دولار لمورد جديد. عنوان البريد من نطاق مشابه (company-corp.com بدلاً من company.com).',
+        timeline: [
+          { time: '11:00 ص', event: 'استقبال طلب تحويل أموال عاجل' },
+          { time: '11:15 ص', event: 'بدء معالجة طلب التحويل' },
+          { time: '11:30 ص', event: 'محاولة تأكيد الطلب من الرئيس التنفيذي' },
+          { time: '11:45 ص', event: 'رد الرئيس التنفيذي الفعلي - لم يرسل أي طلب' }
+        ],
+        actions: [
+          'إيقاف فوري لأي تحويلات معلقة',
+          'الاتصال بالبنك لمحاولة إرجاع التحويل إذا تم إرساله',
+          'تحليل رؤوس البريد لتحديد بنية المهاجم',
+          'فحص ما إذا كان حساب الرئيس التنفيذي مخترقاً',
+          'تنبيه فريق المالية عن أنماط هجمات BEC'
+        ],
+        questions: [
+          'هل تم تحويل أي أموال قبل الكشف؟',
+          'كيف عرف المهاجمون عن العمليات الداخلية؟',
+          'هل توجد رسائل مشابهة أخرى في النظام؟',
+          'هل حساب الرئيس التنفيذي مخترق؟'
+        ]
+      }
+    };
+
+    function loadScenario(type) {
+      const scenario = scenarios[type];
+      const detail = document.getElementById('scenario-detail');
+      
+      detail.innerHTML = `
+        <div class="px-6 py-5 bg-${scenario.severityColor}-500/10 border-b border-slate-700">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-white">${scenario.title}</h3>
+            <span class="px-3 py-1 rounded-full bg-${scenario.severityColor}-500/20 text-${scenario.severityColor}-400 text-sm font-semibold">
+              خطورة ${scenario.severity === 'High' ? 'عالية' : 'حرجة'}
+            </span>
+          </div>
+        </div>
+        <div class="p-6 space-y-6">
+          <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+            <h4 class="font-semibold text-white mb-2">📋 وصف السيناريو</h4>
+            <p class="text-slate-300 text-sm leading-relaxed">${scenario.description}</p>
+          </div>
+          
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+              <h4 class="font-semibold text-white mb-3">⏱️ الخط الخط الزمني</h4>
+              <div class="space-y-3">
+                ${scenario.timeline.map(item => `
+                  <div class="flex items-start gap-3">
+                    <span class="mono text-xs text-slate-500 whitespace-nowrap pt-0.5">${item.time}</span>
+                    <span class="text-sm text-slate-300">${item.event}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            
+            <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+              <h4 class="font-semibold text-white mb-3">❓ الأسئلة الحرجة</h4>
+              <ul class="space-y-2">
+                ${scenario.questions.map(q => `
+                  <li class="flex items-start gap-2 text-sm text-slate-300">
+                    <span class="text-amber-400 mt-0.5">?</span>
+                    ${q}
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+          
+          <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50">
+            <h4 class="font-semibold text-white mb-3">⚡ الإجراءات المطلوبة</h4>
+            <div class="grid md:grid-cols-2 gap-2">
+              ${scenario.actions.map((action, i) => `
+                <div class="flex items-start gap-2 text-sm text-slate-300">
+                  <span class="w-5 h-5 rounded bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs flex-shrink-0">${i + 1}</span>
+                  ${action}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div class="flex justify-center pt-4">
+            <button onclick="switchTab('testing')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold hover:from-emerald-600 hover:to-emerald-700 transition-all">
+              ✅ ابدأ اختبار الدليل
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Tab Switching
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => {
+        el.classList.remove('bg-red-500/20', 'text-red-400', 'border-red-500/30');
+        el.classList.add('bg-slate-800', 'text-slate-400');
+      });
+      
+      document.getElementById(`content-${tabName}`).classList.remove('hidden');
+      const activeTab = document.getElementById(`tab-${tabName}`);
+      activeTab.classList.remove('bg-slate-800', 'text-slate-400');
+      activeTab.classList.add('bg-red-500/20', 'text-red-400', 'border-red-500/30');
+
+      window.scrollTo(0, 0);
+    }
+
+    // Element SDK Integration
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      
+      document.getElementById('org-name').textContent = config.org_name || defaultConfig.org_name;
+      document.getElementById('ir-info').textContent = `${config.org_name} | الإصدار 3.0`;
+      document.getElementById('ic-title').textContent = config.security_lead || defaultConfig.security_lead;
+      document.getElementById('ciso-title').textContent = config.ciso_name || defaultConfig.ciso_name;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['org_name', config.org_name || defaultConfig.org_name],
+        ['security_lead', config.security_lead || defaultConfig.security_lead],
+        ['ciso_name', config.ciso_name || defaultConfig.ciso_name],
+        ['ir_email', config.ir_email || defaultConfig.ir_email]
+      ]);
+    }
+
+    // Initialize
+    async function init() {
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+    }
+
+    init();
+  </script>
+ </body>
+</html>

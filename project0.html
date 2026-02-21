@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير مشروع Gophish | شركة جاز</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            scroll-behavior: smooth; 
+            background-color: #f0f4f8; 
+            color: #1e293b; 
+            line-height: 1.6;
+        }
+        
+        .hero-section { 
+            background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%); 
+            color: white; 
+            padding: 100px 20px; 
+            text-align: center; 
+            border-radius: 0 0 60px 60px; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15); 
+            margin-bottom: 50px;
+        }
+
+        main { max-width: 950px; margin: 0 auto; padding: 20px; }
+
+        .glass-card { 
+            background: white; 
+            border-radius: 30px; 
+            padding: 45px; 
+            margin-bottom: 50px; 
+            border: 1px solid rgba(226, 232, 240, 0.8); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .section-header { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            margin-bottom: 30px; 
+            border-right: 8px solid #2563eb; 
+            padding-right: 20px; 
+        }
+        .section-header h2 { font-size: 2.2rem; font-weight: 800; color: #0f172a; }
+
+        /* الأزرار الثابتة (الفخمة) */
+        .btn-floating {
+            position: fixed;
+            bottom: 30px;
+            z-index: 1000;
+            padding: 14px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* زر الرجوع للبداية ↑ */
+        .btn-top {
+            left: 30px;
+            background: #2563eb;
+            color: white;
+        }
+        .btn-top:hover { background: #1d4ed8; transform: translateY(-5px); }
+
+        /* زر الرجوع لـ Index 🏠 */
+        .btn-index {
+            right: 30px;
+            background: #0f172a;
+            color: white;
+            border: 2px solid #2563eb;
+        }
+        .btn-index:hover { background: #1e293b; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3); }
+
+        /* تنسيق الصور الاحترافي */
+        .img-container {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 15px;
+            margin: 30px 0;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        .img-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 1px solid #fff;
+        }
+        .img-caption { margin-top: 15px; font-size: 0.95rem; color: #64748b; font-weight: 600; }
+
+        .bullet-point { display: flex; gap: 15px; margin-bottom: 18px; font-size: 1.1rem; }
+        .bullet-point::before { content: "✓"; color: #2563eb; font-weight: 900; }
+
+        .results-card { background: #0f172a; color: white; border-radius: 30px; padding: 45px; }
+        .results-card .section-header { border-right-color: #ef4444; }
+        .results-card .section-header h2 { color: white; }
+
+        footer { text-align: center; padding: 50px 20px; color: #94a3b8; }
+
+        @media (max-width: 768px) {
+            .btn-floating { padding: 10px 15px; font-size: 0.8rem; bottom: 15px; }
+            .btn-top { left: 10px; }
+            .btn-index { right: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#intro" class="btn-floating btn-top">↑ العودة للأعلى</a>
+    <a href="index.html" class="btn-floating btn-index">🏠 الرجوع للرئيسية</a>
+
+    <header id="intro" class="hero-section">
+        <h1 class="text-6xl font-extrabold mb-4">رحلة داخل عقل المخترق</h1>
+        <p class="text-blue-100">مشروع اختبار الوعي الأمني (Phishing Attack) - شركة جاز</p>
+    </header>
+
+    <main>
+        <section class="glass-card">
+            <div class="section-header"><h2>المقدمة</h2></div>
+            <p class="text-xl mb-6">في هذا المشروع، قمنا بمحاكاة رحلة كاملة "داخل عقل المخترق" لاختبار الثغرة البشرية في شركة جاز. الهدف ليس مجرد الاختراق، بل إثبات أن <strong>الموظف</strong> هو خط الدفاع الأول والأهم. قمنا ببناء هجوم تصيد متكامل باستخدام أداة Gophish لاختبار مدى استجابة الموظفين للرسائل المضللة.</p>
+
+            <div class="img-container">
+                <img src="intro.png" alt="مقدمة المشروع">
+                <p class="img-caption">الشكل (1): واجهة المشروع والهدف الاستراتيجي</p>
+            </div>
+        </section>
+
+        <section class="glass-card">
+            <div class="section-header"><h2>1. Sending Profiles</h2></div>
+            <div class="bullet-point"><strong>الربط السحابي:</strong> تم ربط نظام Gophish بسيرفر SMTP حقيقي عبر خدمة Gmail لضمان موثوقية الإرسال.</div>
+                <div class="bullet-point"><strong>تجاوز الحماية:</strong> قمنا باستخدام المنفذ 587 مع تفعيل خيار Ignore Certificate Errors لتخطي عقبات الحماية البرمجية وضمان تدفق البيانات.</div>
+                <div class="bullet-point"><strong>الهوية المزيفة:</strong> تم تخصيص حساب إيميل <span class="text-blue-600 font-mono">jazcompany6@gmail.com</span> ليكون هو العنوان الرسمي الذي يظهر للموظفين.</div>
+            <div class="img-container">
+                <img src="sending.png" alt="Sending Profile">
+                <p class="img-caption">الشكل (2): إعدادات سيرفر الإرسال SMTP</p>
+            </div>
+        </section>
+
+         <section class="glass-card">
+            <div class="section-header">
+                <h2 class="text-3xl font-bold">2. Landing Pages</h2>
+            </div>
+            <div class="space-y-4 text-gray-700">
+                <p class="font-bold text-blue-800">إعداد واجهة تسجيل الدخول:</p>
+                <div class="bullet-point"><strong>تصميم المصيدة:</strong> قمنا بتسمية الصفحة بـ "Jaz services Page" وتصميمها برمجياً لتبدو كصفحة رسمية لنظام إدارة الموارد البشرية لشركة جاز.</div>
+                <div class="bullet-point"><strong>تفعيل الاختراق:</strong> تم تفعيل Capture Submitted Data و Capture Passwords لضمان تسجيل كل حرف يكتبه الموظف.</div>
+            </div>
+            <div class="flex flex-col space-y-4 mt-6">
+                <div class="img-placeholder"><img src="landing1.png" alt="Landing 1"></div>
+                <div class="img-placeholder"><img src="landing2.png" alt="Landing 2"></div>
+            </div>
+            <p class="text-center text-sm text-gray-400 font-bold">الشكل (3): الكود البرمجي والمعاينة لصفحة المصيدة</p>
+        </section>
+
+
+          <section class="glass-card">
+            <div class="section-header">
+                <h2 class="text-3xl font-bold">3. Email Templates</h2>
+            </div>
+            <div class="space-y-4 text-gray-700">
+                <div class="bullet-point"><strong>انتحال الهوية:</strong> ضبط المرسل باسم "Jaz Services Support" ليعطي انطباعاً رسمياً.</div>
+                <div class="bullet-point"><strong>عنوان ذكي:</strong> "تحديث بيانات الموظفين" لجذب الانتباه فوراً.</div>
+                <div class="bullet-point"><strong>الهندسة الاجتماعية:</strong> صياغة نص الرسالة لخلق دافع قوي للتفاعل السريع.</div>
+            </div>
+            <div class="flex flex-col space-y-4 mt-6">
+                <div class="img-placeholder"><img src="email1.png" alt="Email 1"></div>
+                <div class="img-placeholder"><img src="email2.png" alt="Email 2"></div>
+            </div>
+            <p class="text-center text-sm text-gray-400 font-bold">الشكل (4): تصميم قالب البريد الإلكتروني الاحتيالي</p>
+        </section>
+
+
+        <section class="glass-card">
+            <div class="section-header">
+                <h2 class="text-3xl font-bold">4. Users and Groups</h2>
+            </div>
+            <div class="space-y-4 text-gray-700">
+                <p>تنظيم المستهدفين داخل مجموعة <strong>JAZ</strong> وتضم بيانات الموظفين الذين سيخضعون لاختبار الوعي.</p>
+                <div class="bullet-point"><strong>دقة البيانات:</strong> استيراد الأسماء والإيميلات لضمان وصول الهجوم بشكل شخصي ومقنع.</div>
+            </div>
+            <div class="flex flex-col space-y-4 mt-6">
+                <div class="img-placeholder"><img src="users1.png" alt="Users 1"></div>
+                <div class="img-placeholder"><img src="users2.png" alt="Users 2"></div>
+            </div>
+            <p class="text-center text-sm text-gray-400 font-bold">الشكل (5): إدارة قوائم المستهدفين في النظام</p>
+        </section>
+
+
+         <section class="glass-card">
+            <div class="section-header">
+                <h2 class="text-3xl font-bold">5. Campaigns</h2>
+            </div>
+            <div class="space-y-4 text-gray-700">
+                <div class="bullet-point"><strong>تجميع العناصر:</strong> ربط القالب بالصفحة تحت حملة "Awareness Campaign 2026".</div>
+                <div class="bullet-point"><strong>الرابط التقني:</strong> الوجهة هي <code class="bg-red-50 text-red-600 px-2 font-mono">http://172.20.10.5</code>.</div>
+            </div>
+            <div class="img-placeholder">
+                <img src="campaign.png" alt="Campaign">
+                <p class="text-center text-sm text-gray-400 mt-3 font-bold">الشكل (6): إعدادات إطلاق حملة التصيد</p>
+            </div>
+        </section>
+
+
+       <section class="glass-card bg-slate-900 text-white shadow-2xl">
+            <div class="section-header !border-red-600">
+                <h2 class="text-3xl font-bold text-white">6. Results (تحليل النتائج)</h2>
+            </div>
+            <div class="space-y-6">
+                <div class="grid md:grid-cols-1 gap-6">
+                    <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                        <div class="bullet-point text-blue-300"><strong>المؤشرات:</strong> إرسال 4 إيميلات، فتحها 2، وضغط 2 منهم على الرابط.</div>
+                        <div class="bullet-point text-red-400"><strong>الاختراق:</strong> نجاح سحب بيانات موظف كاملة (Submitted Data).</div>
+                        <div class="bullet-point text-green-400"><strong>البيانات:</strong> الحساب <span class="underline">Alkariri@Jaz</span>، الرقم الوظيفي <span class="underline">202301994</span>، الجهاز <span class="underline">iPhone</span>.</div>
+                    </div>
+                </div>
+                <div class="flex flex-col space-y-6">
+                    <div class="img-placeholder !bg-slate-800 border-slate-700"><img src="results1.png" alt="Results Graph"></div>
+                    <div class="img-placeholder !bg-slate-800 border-slate-700"><img src="results2.png" alt="Results Data"></div>
+                </div>
+                <p class="text-center text-sm text-gray-500 italic font-bold">الشكل (7): توثيق الاختراق النهائي والبيانات المسحوبة</p>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>© 2026 مشروع محاكاة التصيد الاحتيالي | شركة جاز</p>
+    </footer>
+
+</body>
+</html>

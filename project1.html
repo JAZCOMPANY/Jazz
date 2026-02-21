@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة التدريب على الأمن السيبراني</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body, #app { height: 100%; margin: 0; padding: 0; }
+    body { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    * { box-sizing: border-box; }
+    .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); }
+    .fade-in { animation: fadeIn 0.5s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .slide-in { animation: slideIn 0.4s ease-out; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    .tab-active { border-bottom: 3px solid; }
+
+    /* تنسيق زر العودة الفخم الذي طلبته */
+    .btn-index-floating {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #0f172a;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-weight: bold;
+        z-index: 9999;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        border: 2px solid #a855f7; /* متناسق مع اللون البنفسجي للمنصة */
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Cairo', sans-serif;
+    }
+    .btn-index-floating:hover { 
+        transform: translateY(-5px) scale(1.05); 
+        background: #1e293b; 
+        box-shadow: 0 15px 30px rgba(168, 85, 247, 0.3);
+    }
+    @media (max-width: 768px) {
+        .btn-index-floating { bottom: 20px; right: 20px; padding: 10px 18px; font-size: 0.8rem; }
+    }
+  </style>
+ </head>
+ <body class="h-full bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+  
+  <a href="index.html" class="btn-index-floating">🏠 العودة للرئيسية</a>
+
+  <div id="app" class="h-full w-full flex flex-col">
+   <header class="bg-black/30 backdrop-blur-lg border-b border-white/10 px-6 py-4 flex-shrink-0">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+     <div class="flex items-center gap-4">
+      <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-600 rounded-xl flex items-center justify-center shadow-lg">
+       <svg class="w-7 h-7" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+      </div>
+      <div>
+       <h1 id="platform-title" class="text-xl font-bold">منصة التدريب على الأمن السيبراني</h1>
+       <p id="company-name" class="text-xs text-amber-400">شركة جاز - Jaz Company</p>
+      </div>
+     </div>
+    </div>
+   </header>
+   <main class="flex-1 overflow-auto">
+    <div id="page-home" class="page-content p-6">
+     <div class="max-w-7xl mx-auto">
+      <div class="bg-gradient-to-r from-purple-600/30 to-pink-600/30 rounded-2xl p-8 mb-8 border border-purple-500/30">
+       <h2 class="text-3xl font-bold mb-3">مرحباً في برنامج التوعية بالأمن السيبراني 🛡️</h2>
+       <p class="text-lg text-purple-200">برنامج تدريبي متكامل لحماية موظفينك من هجمات الهندسة الاجتماعية</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+       <div class="bg-blue-600/20 rounded-xl p-6 border border-blue-500/30"><span class="text-blue-300 text-sm">إجمالي المتدربين</span><div class="text-3xl font-bold mt-2" id="total-trainees">0</div></div>
+       <div class="bg-green-600/20 rounded-xl p-6 border border-green-500/30"><span class="text-green-300 text-sm">معدل النجاح</span><div class="text-3xl font-bold mt-2" id="success-rate">0%</div></div>
+       <div class="bg-amber-600/20 rounded-xl p-6 border border-amber-500/30"><span class="text-amber-300 text-sm">محاكاة مكتملة</span><div class="text-3xl font-bold mt-2" id="completed-sims">0</div></div>
+       <div class="bg-red-600/20 rounded-xl p-6 border border-red-500/30"><span class="text-red-300 text-sm">المجالات الضعيفة</span><div class="text-3xl font-bold mt-2" id="weak-areas-count">0</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+       <div class="card-hover bg-purple-600/20 rounded-2xl p-6 border border-purple-500/30 cursor-pointer" onclick="navigateTo('training-materials')"><h4 class="text-xl font-bold mb-2">١. المواد التدريبية</h4><p class="text-purple-200 text-sm">تعلم أساسيات الهندسة الاجتماعية والاحتيال الإلكتروني</p></div>
+       <div class="card-hover bg-red-600/20 rounded-2xl p-6 border border-red-500/30 cursor-pointer" onclick="navigateTo('simulation')"><h4 class="text-xl font-bold mb-2">٢. محاكاة هجمات التصيد</h4><p class="text-red-200 text-sm">اختبر مهاراتك في التعرف على رسائل الاحتيال</p></div>
+       <div class="card-hover bg-green-600/20 rounded-2xl p-6 border border-green-500/30 cursor-pointer" onclick="navigateTo('training-sessions')"><h4 class="text-xl font-bold mb-2">٣. جلسات التدريب</h4><p class="text-green-200 text-sm">أنشطة تفاعلية وورش عمل جماعية</p></div>
+       <div class="card-hover bg-amber-600/20 rounded-2xl p-6 border border-amber-500/30 cursor-pointer" onclick="navigateTo('evaluation')"><h4 class="text-xl font-bold mb-2">٤. تقييم الفعالية</h4><p class="text-amber-200 text-sm">راقب التقدم وحلل النتائج</p></div>
+       <div class="card-hover bg-blue-600/20 rounded-2xl p-6 border border-blue-500/30 cursor-pointer" onclick="navigateTo('reports')"><h4 class="text-xl font-bold mb-2">٥. التقارير</h4><p class="text-blue-200 text-sm">تقارير مفصلة عن أداء التدريب</p></div>
+       <div class="card-hover bg-pink-600/20 rounded-2xl p-6 border border-pink-500/30 cursor-pointer" onclick="navigateTo('register')"><h4 class="text-xl font-bold mb-2">٦. تسجيل متدرب</h4><p class="text-pink-200 text-sm">تسجيل موظفين جدد في البرنامج</p></div>
+      </div>
+
+      <div class="bg-black/40 rounded-3xl p-8 border border-white/5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 via-purple-500 to-amber-500"></div>
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+            <h3 class="text-2xl font-black text-amber-400">فريق عمل المشروع</h3>
+            <div class="text-center md:text-left">
+                <span class="bg-amber-500/10 text-amber-400 px-4 py-1 rounded-full text-sm font-bold border border-amber-500/20">جامعة جيزان</span>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+                <p class="text-slate-400 font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    إعداد الطلاب:
+                </p>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white/5 p-3 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">عبدالله كريري</div>
+                    <div class="bg-white/5 p-3 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">علي دغريري</div>
+                    <div class="bg-white/5 p-3 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">باسل الفيفي</div>
+                    <div class="bg-white/5 p-3 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">مهند سهلي</div>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <p class="text-slate-400 font-bold flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.673.337a4 4 0 01-2.506.327l-1.98-.396a4 4 0 00-2.506.327l-.673.337a6 6 0 00-3.86.517l-2.387.477a2 2 0 00-1.022.547V18.5a2 2 0 002 2h15a2 2 0 002-2v-3.072zM12 11a4 4 0 100-8 4 4 0 000 8z"></path></svg>
+                    تحت إشراف:
+                </p>
+                <div class="bg-gradient-to-br from-amber-500/20 to-orange-600/20 p-6 rounded-2xl border border-amber-500/30">
+                    <div class="text-xl font-extrabold text-white">د. محمد جعبور</div>
+                    <div class="text-amber-400/80 text-sm mt-1">كلية الهندسة و علوم الحاسب </div>
+                </div>
+            </div>
+        </div>
+      </div>
+     </div>
+    </div>
+
+    <div id="page-training-materials" class="page-content hidden p-6">
+     <div class="max-w-6xl mx-auto"><button onclick="navigateTo('home')" class="mb-6 text-amber-400 hover:text-amber-300">← العودة</button>
+      <h2 class="text-3xl font-bold mb-8">📚 المواد التدريبية</h2>
+      <div class="bg-black/30 rounded-2xl border border-white/10 overflow-hidden">
+       <div class="flex border-b border-white/10 overflow-x-auto">
+        <button onclick="showMaterialTab('phishing')" class="material-tab px-6 py-4 font-semibold tab-active border-b-2 border-amber-500 text-amber-400 whitespace-nowrap" data-tab="phishing"> التصيد الإلكتروني </button>
+        <button onclick="showMaterialTab('social-eng')" class="material-tab px-6 py-4 font-semibold text-slate-400 whitespace-nowrap" data-tab="social-eng"> الهندسة الاجتماعية </button>
+        <button onclick="showMaterialTab('best-practices')" class="material-tab px-6 py-4 font-semibold text-slate-400 whitespace-nowrap" data-tab="best-practices"> أفضل الممارسات </button>
+      </div>
+       <div class="p-8">
+        <div id="tab-phishing" class="material-tab-content">
+         <h3 class="text-2xl font-bold mb-6 text-amber-400">ما هو التصيد الإلكتروني؟</h3>
+         <div class="space-y-6">
+          <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+           <h4 class="text-xl font-bold mb-3">التعريف</h4>
+           <p class="text-slate-300">التصيد الإلكتروني هو محاولة خبيثة للحصول على معلومات حساسة من خلال التنكر ككيان موثوق.</p>
+          </div>
+          <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+           <h4 class="text-xl font-bold mb-4">الأنواع:</h4>
+           <ul class="space-y-2 text-slate-300">
+            <li>• البريد الإلكتروني المزيف</li>
+            <li>• الرسائل النصية (SMS)</li>
+            <li>• مكالمات هاتفية احتيالية</li>
+            <li>• الصيد الموجه (Spear Phishing)</li>
+           </ul>
+          </div>
+         </div>
+        </div>
+        <div id="tab-social-eng" class="material-tab-content hidden">
+         <h3 class="text-2xl font-bold mb-6 text-amber-400">الهندسة الاجتماعية</h3>
+         <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+          <h4 class="text-xl font-bold mb-4">تعريف:</h4>
+          <p class="text-slate-300">استخدام تقنيات نفسية للتلاعب بالناس للكشف عن معلومات سرية</p>
+          <h4 class="text-xl font-bold mt-6 mb-4">الأساليب الشائعة:</h4>
+          <ul class="space-y-2 text-slate-300">
+           <li>• انتحال الشخصية</li>
+           <li>• الإغراء بجوائز وهمية</li>
+           <li>• خلق حالة طوارئ وهمية</li>
+          </ul>
+         </div>
+        </div>
+        <div id="tab-best-practices" class="material-tab-content hidden">
+         <h3 class="text-2xl font-bold mb-6 text-amber-400">أفضل الممارسات</h3>
+         <div class="bg-green-900/20 rounded-xl p-6 border border-green-500/30">
+          <h4 class="text-xl font-bold mb-4 text-green-300">نصائح الحماية:</h4>
+          <ul class="space-y-3 text-slate-300">
+           <li>✓ تحقق من هوية المرسل دائماً</li>
+           <li>✓ استخدم المصادقة الثنائية</li>
+           <li>✓ لا تنقر على روابط مشبوهة</li>
+           <li>✓ حافظ على تحديث برامجك</li>
+           <li>✓ أخبر فريق الأمن عن أي شيء مريب</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+
+    <div id="page-simulation" class="page-content hidden p-6">
+     <div class="max-w-4xl mx-auto"><button onclick="navigateTo('home')" class="mb-6 text-amber-400 hover:text-amber-300">← العودة</button>
+      <h2 class="text-3xl font-bold mb-8">🎯 محاكاة هجمات التصيد</h2>
+      <div id="sim-welcome" class="bg-red-600/20 rounded-2xl p-8 border border-red-500/30">
+       <h3 class="text-2xl font-bold mb-4">ابدأ المحاكاة</h3>
+       <form id="sim-form" onsubmit="startSimulation(event)" class="space-y-4">
+        <div><label class="block text-sm font-semibold mb-2">رقم الموظف</label><input type="text" id="emp-id" required class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white"></div>
+        <div><label class="block text-sm font-semibold mb-2">الاسم الكامل</label><input type="text" id="emp-name" required class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white"></div>
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-black py-3 rounded-xl font-bold"> ابدأ </button>
+       </form>
+      </div>
+      <div id="sim-content" class="hidden mt-6"></div>
+      <div id="sim-result" class="hidden mt-6"></div>
+     </div>
+    </div>
+
+    <div id="page-evaluation" class="page-content hidden p-6">
+        <div class="max-w-6xl mx-auto"><button onclick="navigateTo('home')" class="mb-6 text-amber-400 hover:text-amber-300">← العودة</button>
+         <h2 class="text-3xl font-bold mb-8">📊 تقييم الفعالية</h2>
+         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-green-600/20 rounded-xl p-6 border border-green-500/30 text-center"><h3 class="font-bold text-green-300">معدل الاكتشاف</h3><div class="text-4xl font-bold mt-2" id="eval-rate">0%</div></div>
+          <div class="bg-blue-600/20 rounded-xl p-6 border border-blue-500/30 text-center"><h3 class="font-bold text-blue-300">الموظفون المدربون</h3><div class="text-4xl font-bold mt-2" id="eval-count">0</div></div>
+          <div class="bg-purple-600/20 rounded-xl p-6 border border-purple-500/30 text-center"><h3 class="font-bold text-purple-300">إجمالي المحاولات</h3><div class="text-4xl font-bold mt-2" id="eval-total">0</div></div>
+         </div>
+         <div class="bg-black/30 p-8 rounded-2xl border border-white/10">
+             <h3 class="text-xl font-bold mb-4">تحليل الأداء العام</h3>
+             <div id="eval-analysis" class="text-slate-300 leading-relaxed text-right">بانتظار البيانات لإجراء التحليل...</div>
+         </div>
+        </div>
+    </div>
+
+    <div id="page-training-sessions" class="page-content hidden p-6">
+        <div class="max-w-6xl mx-auto"><button onclick="navigateTo('home')" class="mb-6 text-amber-400 hover:text-amber-300">← العودة</button>
+         <h2 class="text-3xl font-bold mb-8">🎓 جلسات التدريب</h2>
+         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="bg-purple-600/20 rounded-2xl p-6 border border-purple-500/30 text-center">
+            <h3 class="text-xl font-bold mb-4">اختبار سريع</h3>
+            <button onclick="startQuiz()" class="w-full bg-purple-600 hover:bg-purple-500 py-3 rounded-xl font-bold"> ابدأ الاختبار </button>
+          </div>
+          <div class="bg-blue-600/20 rounded-2xl p-6 border border-blue-500/30 text-center">
+            <h3 class="text-xl font-bold mb-4">مواضيع النقاش</h3>
+            <button onclick="showTopics()" class="w-full bg-blue-600 hover:bg-blue-500 py-3 rounded-xl font-bold"> عرض المواضيع </button>
+          </div>
+         </div>
+         <div id="session-content" class="hidden bg-black/30 rounded-2xl p-8 border border-white/10 slide-in"></div>
+        </div>
+    </div>
+
+    <div id="page-reports" class="page-content hidden p-6">
+     <div class="max-w-6xl mx-auto"><button onclick="navigateTo('home')" class="mb-6 text-amber-400 hover:text-amber-300">← العودة</button>
+      <h2 class="text-3xl font-bold mb-8">📈 التقارير</h2>
+      <div class="bg-black/30 rounded-2xl p-6 border border-white/10">
+       <div id="reports-list" class="space-y-3"></div>
+      </div>
+     </div>
+    </div>
+
+    <div id="page-register" class="page-content hidden p-6">
+     <div class="max-w-2xl mx-auto"><button onclick="navigateTo('home')" class="mb-6 text-amber-400 hover:text-amber-300">← العودة</button>
+      <h2 class="text-3xl font-bold mb-8">📝 تسجيل متدرب</h2>
+      <form onsubmit="registerEmployee(event)" class="bg-black/30 p-6 rounded-2xl border border-white/10 space-y-4">
+        <input type="text" id="reg-emp-id" required placeholder="رقم الموظف" class="w-full bg-white/10 p-3 rounded-lg">
+        <input type="text" id="reg-emp-name" required placeholder="الاسم الكامل" class="w-full bg-white/10 p-3 rounded-lg">
+        <button type="submit" class="w-full bg-amber-500 text-black py-3 rounded-xl font-bold">تسجيل</button>
+      </form>
+     </div>
+    </div>
+   </main>
+  </div>
+
+  <script>
+    let allTrainingData = [];
+    let simAnswers = [];
+
+    const scenarios = [
+      { id: 1, type: 'email', isPhishing: true, from: 'security@paypa1-verify.com', subject: 'تنبيه أمني: تحقق من حسابك خلال 12 ساعة', body: "اكتشفنا محاولة وصول غير مصرح بها. تحقق من معلوماتك: <br>http://paypa1-secure.tk/verify" },
+      { id: 2, type: 'sms', isPhishing: true, from: '1234-500-966+', body: "تهانينا! فزت بسيارة جديدة للمطالبة: bit.ly/car-winner" },
+      { id: 3, type: 'email', isPhishing: false, from: 'no-reply@company.com', subject: 'تذكير: اجتماع الفريق غداً الساعة 10', body: "مرحباً، تذكير بالاجتماع الأسبوعي غداً في الساعة 10 صباحاً" },
+      { id: 4, type: 'email', isPhishing: true, from: 'ceo@company.com', subject: 'طلب سري', body: "أحتاج منك شراء بطاقات هدايا فوراً لمكافأة الفريق. لا تخبر أحداً، سأعوضك لاحقاً." }
+    ];
+
+    const feedbackData = {
+      0: { 
+        correct: "✓ صحيح! هذا بريد احتيالي",
+        indicators: ["• البريد من 'paypa1-verify.com' وليس 'paypal.com'", "• الطلب العاجل للتحقق", "• رابط مريب"]
+      },
+      1: { 
+        correct: "✓ صحيح! هذا بريد احتيالي",
+        indicators: ["• وعود بجوائز غير متوقعة", "• رابط مختصر مريب"]
+      },
+      2: { 
+        correct: "✓ صحيح! هذا بريد شرعي",
+        indicators: ["• من عنوان البريد الرسمي للشركة", "• موضوع واضح ومعروف"]
+      },
+      3: { 
+        correct: "✓ صحيح! هذا بريد احتيالي",
+        indicators: ["• انتحال هوية المدير", "• طلب سري غير معتاد"]
+      }
+    };
+
+    function initApp() {
+      if (window.dataSdk) {
+        window.dataSdk.init({ onDataChanged(data) { allTrainingData = data || []; updateStats(); updateReports(); } });
+      }
+      updateStats(); updateReports();
+    }
+
+    function navigateTo(page) {
+      document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`page-${page}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('fade-in');
+      }
+      if (page === 'home' || page === 'evaluation') updateStats();
+      if (page === 'home') {
+        document.getElementById('sim-welcome').classList.remove('hidden');
+        document.getElementById('sim-content').classList.add('hidden');
+        document.getElementById('sim-result').classList.add('hidden');
+        document.getElementById('session-content').classList.add('hidden');
+      }
+    }
+
+    function showMaterialTab(tab) {
+      document.querySelectorAll('.material-tab-content').forEach(c => c.classList.add('hidden'));
+      document.querySelectorAll('.material-tab').forEach(b => { b.classList.remove('tab-active', 'text-amber-400', 'border-amber-500'); b.classList.add('text-slate-400'); });
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      const btn = document.querySelector(`[data-tab="${tab}"]`);
+      if(btn) btn.classList.add('tab-active', 'text-amber-400', 'border-amber-500');
+    }
+
+    function startSimulation(e) {
+      e.preventDefault();
+      simAnswers = [];
+      document.getElementById('sim-welcome').classList.add('hidden');
+      document.getElementById('sim-content').classList.remove('hidden');
+      renderScenario(0, document.getElementById('emp-id').value, document.getElementById('emp-name').value);
+    }
+
+    function renderScenario(index, empId, empName) {
+      const scenario = scenarios[index];
+      const content = document.getElementById('sim-content');
+      content.innerHTML = `
+        <div class="bg-black/30 rounded-2xl p-6 border border-white/10 slide-in text-right">
+          <div class="mb-4 text-slate-400 text-center">السيناريو ${index + 1} من 4</div>
+          <div class="bg-white/5 p-4 rounded-xl mb-4 border border-white/10">
+            <div class="text-sm text-slate-400 mb-2">من: ${scenario.from}</div>
+            <div class="font-bold mb-2">${scenario.subject || ''}</div>
+            <div class="text-white">${scenario.body}</div>
+          </div>
+          <div class="flex gap-4">
+            <button onclick="submitAnswer(${index}, true, '${empId}', '${empName}')" class="flex-1 bg-red-600 py-3 rounded-xl font-bold flex items-center justify-center gap-2">X احتيال</button>
+            <button onclick="submitAnswer(${index}, false, '${empId}', '${empName}')" class="flex-1 bg-green-600 py-3 rounded-xl font-bold flex items-center justify-center gap-2">✓ شرعية</button>
+          </div>
+        </div>`;
+    }
+
+
+    function submitAnswer(index, userSaidPhishing, empId, empName) {
+      const isCorrect = userSaidPhishing === scenarios[index].isPhishing;
+      simAnswers.push(isCorrect);
+      const result = document.getElementById('sim-result');
+      const feedback = feedbackData[index];
+      
+      result.innerHTML = `
+        <div class="bg-black/30 rounded-2xl p-6 border border-white/10 slide-in text-right">
+          <h3 class="text-2xl font-bold mb-4 ${isCorrect ? 'text-green-400' : 'text-red-400'} text-center">
+            ${isCorrect ? '✓ إجابة صحيحة!' : 'X إجابة خاطئة'}
+          </h3>
+          <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+            <p class="font-bold mb-4 text-lg">${feedback.correct}</p>
+            <p class="font-bold mb-2">🔍 المؤشرات:</p>
+            <ul class="space-y-2 text-slate-300">
+                ${feedback.indicators.map(ind => `<li>${ind}</li>`).join('')}
+            </ul>
+          </div>
+          <button onclick="nextScenario(${index}, '${empId}', '${empName}')" class="w-full bg-white/10 py-3 rounded-xl font-bold mt-6 hover:bg-white/20 transition-all">
+            ${index === 3 ? 'عرض النتائج النهائية' : 'المتابعة'}
+          </button>
+        </div>`;
+      
+      result.classList.remove('hidden');
+      document.getElementById('sim-content').classList.add('hidden');
+    }
+
+    function nextScenario(index, empId, empName) {
+      if (index >= 3) {
+        const score = simAnswers.filter(a => a).length;
+        const entry = { employee_id: empId, employee_name: empName, module_completed: 'simulation', score: score, attempt_date: new Date().toISOString() };
+        allTrainingData.push(entry);
+        updateStats(); updateReports();
+        if (window.dataSdk) window.dataSdk.create(entry);
+        document.getElementById('sim-result').innerHTML = `<div class="text-center p-8 bg-black/30 rounded-2xl border border-white/10">
+            <div class="text-5xl mb-4">🏆</div>
+            <h2 class="text-2xl font-bold mb-4">انتهى الاختبار بنتيجة ${score}/4</h2>
+            <button onclick="navigateTo('home')" class="mt-4 bg-amber-500 text-black px-10 py-3 rounded-xl font-bold">العودة للرئيسية</button>
+        </div>`;
+      } else {
+        document.getElementById('sim-result').classList.add('hidden');
+        document.getElementById('sim-content').classList.remove('hidden');
+        renderScenario(index + 1, empId, empName);
+      }
+    }
+
+    function startQuiz() {
+      const content = document.getElementById('session-content');
+      content.innerHTML = `
+        <div class="text-right">
+          <h3 class="text-2xl font-bold mb-6 text-purple-400">اختبار سريع</h3>
+          <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+            <h4 class="font-bold mb-6 text-lg text-white text-center">ما أفضل إجراء عند تلقي بريد مشبوه؟</h4>
+            <div class="grid grid-cols-1 gap-3">
+              <button onclick="checkQuizAnswer(false)" class="w-full text-right bg-white/5 hover:bg-white/10 p-4 rounded-xl border border-white/10 transition-all">حذفه فوراً</button>
+              <button onclick="checkQuizAnswer(true)" class="w-full text-right bg-white/5 hover:bg-white/10 p-4 rounded-xl border border-white/10 transition-all">التحقق وإبلاغ IT</button>
+              <button onclick="checkQuizAnswer(false)" class="w-full text-right bg-white/5 hover:bg-white/10 p-4 rounded-xl border border-white/10 transition-all">تجاهله</button>
+            </div>
+          </div>
+        </div>`;
+      content.classList.remove('hidden');
+    }
+
+    function checkQuizAnswer(isCorrect) {
+      const content = document.getElementById('session-content');
+      content.innerHTML = `
+        <div class="text-center py-8 slide-in">
+          <div class="text-5xl mb-4">${isCorrect ? '✅' : '❌'}</div>
+          <h3 class="text-2xl font-bold mb-4">${isCorrect ? 'إجابة ممتازة!' : 'إجابة غير دقيقة'}</h3>
+          <p class="text-slate-300 mb-8">${isCorrect ? 'دائماً يفضل إبلاغ قسم الأمن السيبراني (IT) ليتم حظر التهديد عن بقية الموظفين.' : 'تجاهل الرسالة أو حذفها فقط قد يترك فرصة لغيرك بالوقوع في الفخ. الأفضل هو الإبلاغ.'}</p>
+          <div class="flex gap-4 justify-center">
+            <button onclick="startQuiz()" class="bg-purple-600 px-8 py-3 rounded-xl font-bold">حاول مرة أخرى</button>
+            <button onclick="navigateTo('home')" class="bg-white/10 px-8 py-3 rounded-xl font-bold">الرئيسية</button>
+          </div>
+        </div>`;
+    }
+
+    function showTopics() {
+      const content = document.getElementById('session-content');
+      content.innerHTML = `
+        <h3 class="text-2xl font-bold mb-6 text-blue-400 text-center">مواضيع للنقاش</h3>
+        <div class="space-y-4">
+          <div class="bg-blue-900/20 p-5 rounded-xl border border-blue-500/30 text-right"><h4 class="font-bold">شارك تجربتك</h4><p class="text-slate-300">هل سبق أن تلقيت رسالة مشبوهة؟ شارك الزملاء كيف اكتشفتها.</p></div>
+        </div>`;
+      content.classList.remove('hidden');
+    }
+
+    function updateStats() {
+      const simData = allTrainingData.filter(d => d.module_completed === 'simulation');
+      const uniqueIds = new Set(allTrainingData.map(d => d.employee_id));
+      const successCount = simData.filter(d => d.score >= 3).length;
+      const rate = simData.length > 0 ? Math.round((successCount / simData.length) * 100) : 0;
+
+      document.getElementById('total-trainees').textContent = uniqueIds.size;
+      document.getElementById('completed-sims').textContent = simData.length;
+      document.getElementById('success-rate').textContent = rate + '%';
+      
+      if(document.getElementById('eval-rate')) {
+          document.getElementById('eval-rate').textContent = rate + '%';
+          document.getElementById('eval-count').textContent = uniqueIds.size;
+          document.getElementById('eval-total').textContent = simData.length;
+          
+          let analysis = "بانتظار البيانات...";
+          if (rate >= 80) analysis = "أداء ممتاز! الموظفون يظهرون وعياً عالياً بالهجمات السيبرانية.";
+          else if (rate >= 50) analysis = "أداء متوسط. يحتاج بعض الموظفين لمزيد من الجلسات التدريبية.";
+          else if (simData.length > 0) analysis = "تحذير: معدل النجاح منخفض. الموظفون عرضة للاختراق بشكل كبير.";
+          document.getElementById('eval-analysis').textContent = analysis;
+      }
+    }
+
+    function updateReports() {
+      const list = document.getElementById('reports-list');
+      if (!list) return;
+      list.innerHTML = allTrainingData.length === 0 ? `<p class="text-center py-8 text-slate-400">لا توجد بيانات</p>` : 
+        allTrainingData.map(r => `<div class="bg-white/5 p-4 rounded-lg border border-white/10 mb-2 flex justify-between items-center"><div><b>${r.employee_name}</b><br><small class="text-slate-500">${r.employee_id}</small></div><div class="text-amber-500 font-bold">${r.score}/4</div></div>`).join('');
+    }
+
+    function registerEmployee(e) {
+      e.preventDefault();
+      const entry = { employee_id: document.getElementById('reg-emp-id').value, employee_name: document.getElementById('reg-emp-name').value, module_completed: 'registration', score: 0, attempt_date: new Date().toISOString() };
+      allTrainingData.push(entry);
+      updateStats(); updateReports();
+      if (window.dataSdk) window.dataSdk.create(entry);
+      e.target.reset(); alert('تم تسجيل الموظف بنجاح');
+    }
+
+    window.onload = initApp;
+  </script>
+ </body>
+</html>
